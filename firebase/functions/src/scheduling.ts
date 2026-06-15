@@ -111,15 +111,41 @@ const normalizeActions = (rawActions: any[]) => rawActions.map(op => {
 
 export const processSchedulingStream = onRequest(
   {
-    cors: true,
+    // Explicit allowlist (mirrors processAIRequest in index.ts). NOTE: because we
+    // handle the OPTIONS preflight manually below and stream the response, we must
+    // also set Access-Control-Allow-Origin ourselves — `cors: true` alone does not
+    // attach the header to a manually short-circuited preflight / streamed body,
+    // which is why production (https://www.malleabite.com) was CORS-blocked.
+    cors: [
+      'http://localhost:8080',
+      'http://localhost:8081',
+      'http://localhost:5173',
+      'http://localhost:4173',
+      'http://localhost:3000',
+      'https://malleabite-97d35.web.app',
+      'https://malleabite-97d35.firebaseapp.com',
+      'https://malleabite.vercel.app',
+      'https://www.malleabite.com',
+      'https://malleabite.com',
+      /\.vercel\.app$/, // Allow all Vercel preview deployments
+    ],
     region: 'us-central1',
     memory: '512MiB',
     timeoutSeconds: 120,
     secrets: [geminiApiKey],
   },
   async (req, res) => {
+    // CORS — set on every response (including the streamed SSE body).
+    res.set('Access-Control-Allow-Origin', req.headers.origin || '*');
+    res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+
     // CORS preflight
-    if (req.method === 'OPTIONS') { res.status(204).send(''); return; }
+    if (req.method === 'OPTIONS') {
+      res.set('Access-Control-Max-Age', '3600');
+      res.status(204).send('');
+      return;
+    }
     if (req.method !== 'POST') { res.status(405).json({ error: 'Method not allowed' }); return; }
 
     // Authenticate via Bearer token

@@ -108,6 +108,19 @@ const EventDetails: React.FC<EventDetailsProps> = ({ open, onClose }) => {
     }
   }, [open]);
 
+  // Whether this is a recurring event / instance. Computed up here (null-safe)
+  // because the executeUpdate callback below reads it — declaring it after the
+  // early return left it in the temporal dead zone, so referencing it from the
+  // useCallback dependency array threw on render and tripped the error boundary
+  // ("Error Loading Event"). Must stay above the first hook that uses it.
+  const isRecurringEvent = Boolean(
+    selectedEvent && (
+      selectedEvent.isRecurring ||
+      selectedEvent.recurrenceParentId ||
+      (selectedEvent.id && selectedEvent.id.includes('_'))
+    )
+  );
+
   // All hooks must be called before any early returns!
   // Memoize handleRecurringDeleteConfirm at the top level
   const handleRecurringDeleteConfirm = useCallback(async (scope: EditScope) => {
@@ -318,13 +331,6 @@ const EventDetails: React.FC<EventDetailsProps> = ({ open, onClose }) => {
       return '';
     }
   })();
-
-  // Check if this is a recurring event or instance
-  const isRecurringEvent = Boolean(
-    selectedEvent.isRecurring ||
-    selectedEvent.recurrenceParentId ||
-    (selectedEvent.id && selectedEvent.id.includes('_'))
-  );
 
   const handleDeleteClick = () => {
     if (isRecurringEvent) {

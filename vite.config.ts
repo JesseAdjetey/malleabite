@@ -60,6 +60,9 @@ export default defineConfig(({ mode }) => {
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      devOptions: {
+        enabled: true,
+      },
       includeAssets: ['assets/*.png'],
       manifest: {
         name: 'Malleabite',
@@ -82,11 +85,24 @@ export default defineConfig(({ mode }) => {
         ]
       },
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
+        cacheId: 'malleabite',
         globPatterns: ['**/*.{js,css,html,ico,svg,woff2}'],
         // Exclude large images from precache, they'll be cached at runtime
         globIgnores: ['**/assets/**', 'firebase-messaging-sw.js'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5MB limit
         runtimeCaching: [
+          {
+            urlPattern: /^\/.*/,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'malleabite-dev-cache',
+              cacheableResponse: {
+                statuses: [0, 200]
+              }
+            }
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'CacheFirst',

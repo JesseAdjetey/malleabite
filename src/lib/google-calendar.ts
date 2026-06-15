@@ -1,11 +1,13 @@
-// Google Calendar Sync Service
-import { CalendarEventType } from '@/lib/stores/types';
+import { CalendarEventType, RecurrenceRule } from '@/lib/stores/types';
 import { logger } from '@/lib/logger';
 import {
   FirebaseFunctions,
   ListGoogleCalendarsResponse,
 } from '@/integrations/firebase/functions';
 import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+
+dayjs.extend(utc);
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim();
 const USE_BACKEND_GOOGLE_OAUTH = import.meta.env.VITE_USE_BACKEND_GOOGLE_OAUTH === 'true';
@@ -702,6 +704,13 @@ export function malleabiteEventToGoogle(event: CalendarEventType): Partial<Googl
     result.end = { dateTime: endISO, timeZone: tz };
   }
 
+  if (event.isRecurring && event.recurrenceRule) {
+    const rrule = recurrenceRuleToRRule(event.recurrenceRule);
+    if (rrule) {
+      result.recurrence = [rrule];
+    }
+  }
+
   return result;
 }
 
@@ -800,6 +809,60 @@ export async function deleteGoogleCalendarEvent(
     throw new Error('Failed to delete event from Google Calendar');
   }
 }
+
+// Fetch a single event from Google Calendar (useful for retrieving master recurrence info)
+export async function fetchGoogleEvent(
+  eventId: string,
+  calendarId: string = 'primary',
+  accountEmail?: string
+): Promise<GoogleCalendarEvent> {
+  const token = getActiveToken(accountEmail);
+  if (!token) {
+    throw new Error('Not authenticated with Google');
+  }
+
+  const response = await fetch(
+    `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events/${encodeURIComponent(eventId)}`,
+    {
+      headers: { Authorization: `Bearer ${token}` },
+    }
+  );
+
+  if (!response.ok) {
+    const errorText = await response.text().catch(() => 'unknown error');
+    console.error(`[GoogleCalendar] fetch failed for event ${eventId}:`, response.status, errorText);
+    throw new Error(`Failed to fetch event from Google Calendar: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+// Convert Malleabite RecurrenceRule to Google RRULE string
+export function recurrenceRuleToRRule(rule: RecurrenceRule): string {
+  const parts: string[] = [`FREQ=${(rule.frequency || 'weekly').toUpperCase()}`];
+  
+  if (rule.interval && rule.interval > 1) {
+    parts.push(`INTERVAL=${rule.interval}`);
+  }
+  
+  // daysOfWeek mapping (0=Sun, 1=Mon, ..., 6=Sat) to Google's format (SU, MO, TU, WE, TH, FR, SA)
+  if (rule.frequency === 'weekly' && rule.daysOfWeek && rule.daysOfWeek.length > 0) {
+    const dayNames = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+    const days = rule.daysOfWeek.map(d => dayNames[d]).join(',');
+    parts.push(`BYDAY=${days}`);
+  }
+  
+  if (rule.endDate) {
+    // Format to YYYYMMDDTHHmmssZ (UTC)
+    const until = dayjs(rule.endDate).utc().format('YYYYMMDDTHHmmss[Z]');
+    parts.push(`UNTIL=${until}`);
+  } else if (rule.count) {
+    parts.push(`COUNT=${rule.count}`);
+  }
+  
+  return `RRULE:${parts.join(';')}`;
+}
+
 
 // Import all events from Google Calendar
 export async function importFromGoogleCalendar(

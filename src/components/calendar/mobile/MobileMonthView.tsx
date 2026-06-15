@@ -27,7 +27,7 @@ export function MobileMonthView({
     onSwipedLeft: () => handleNextMonth(),
     onSwipedRight: () => handlePrevMonth(),
     preventScrollOnSwipe: true,
-    trackMouse: false,
+    trackMouse: true,
   });
 
   const handlePrevMonth = () => {
@@ -95,7 +95,7 @@ export function MobileMonthView({
   });
 
   return (
-    <div className="h-full flex flex-col bg-background">
+    <div data-testid="mobile-month-view" className="h-full flex flex-col bg-background">
       {/* Header with month navigation */}
       <div className="flex items-center justify-between p-4 border-b">
         <Button
@@ -141,6 +141,7 @@ export function MobileMonthView({
             return (
               <button
                 key={index}
+                data-testid={date ? "calendar-date" : undefined}
                 onClick={() => {
                   if (date) {
                     setSelectedDate(date);

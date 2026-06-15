@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { wrapTransition } from '@/lib/animations';
 import { ToastProvider } from "@/hooks/toast-context";
 import { Toaster } from "@/components/ui/toaster";
+import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import ThemeProvider from '@/components/ThemeProvider';
 import { AuthProvider } from '@/contexts/AuthContext.unified';
 import ProtectedRoute from '@/components/ProtectedRoute';
@@ -22,8 +23,9 @@ import { useNotificationManager } from '@/hooks/use-notification-manager';
 import { useActionScheduler } from '@/hooks/use-action-scheduler';
 import { ActionRunnerModal } from '@/components/actions/ActionRunnerModal';
 import { useFCM } from '@/hooks/use-fcm';
-import { useCalendarEvents } from '@/hooks/use-calendar-events';
+import { useCalendarEvents, setUsageLimitCallbacks } from '@/hooks/use-calendar-events';
 import { useActionRunnerStore } from '@/lib/stores/action-runner-store';
+import { useUsageLimits } from '@/hooks/use-usage-limits';
 import { isNative, isAndroid, isIOS } from '@/lib/platform';
 const ElectronAuthPage = lazy(() => import('@/pages/ElectronAuth'));
 import { useThemeStore } from '@/lib/stores/theme-store';
@@ -65,6 +67,7 @@ const BookingPage = lazy(() => import('@/pages/BookingPage'));
 const MeetPage = lazy(() => import('@/pages/MeetPage'));
 const AdvancedAnalytics = lazy(() => import('@/pages/AdvancedAnalytics'));
 const JoinPage = lazy(() => import('@/pages/JoinPage'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
 
 // Loading fallback component
 const PageLoader = () => (
@@ -91,6 +94,24 @@ const AppRoutes = () => {
   const isEventSummaryOpen = useEventStore(s => s.isEventSummaryOpen);
   const closeEventSummary = useEventStore(s => s.closeEventSummary);
   const { removeEvent } = useEventCRUD();
+
+  const { limits, incrementEventCount, triggerUpgradePrompt } = useUsageLimits();
+
+  // Wire up limits checker and event count incrementer callbacks
+  useEffect(() => {
+    setUsageLimitCallbacks(
+      async () => {
+        if (!limits.canCreateEvent) {
+          triggerUpgradePrompt('events');
+          return false;
+        }
+        return true;
+      },
+      async () => {
+        await incrementEventCount();
+      }
+    );
+  }, [limits.canCreateEvent, incrementEventCount, triggerUpgradePrompt]);
 
   // Track pageviews on route change
   useEffect(() => {
@@ -272,6 +293,7 @@ const AppRoutes = () => {
               <Route path="/join/:token" element={<JoinPage />} />
               <Route path="/legal/privacy" element={<PrivacyPolicy />} />
               <Route path="/legal/terms" element={<TermsOfService />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </motion.div>
         </AnimatePresence>
@@ -279,7 +301,7 @@ const AppRoutes = () => {
       </Suspense>
       {!isAuthPage && <PendingMeetHandler />}
       {!isAuthPage && (
-        <ErrorBoundary fallback={<></>}>
+        <ErrorBoundary fallback={<div className="fixed bottom-4 right-4 bg-red-500/10 border border-red-500/20 text-red-400 text-xs px-3 py-1.5 rounded-lg z-50">AI assistant unavailable</div>}>
           <Suspense fallback={null}>
             <BottomMallyAI />
           </Suspense>
@@ -288,11 +310,12 @@ const AppRoutes = () => {
       {!isAuthPage && <CountdownPanel />}
       {!isAuthPage && <ActionRunnerModal />}
       {!isAuthPage && <ConsentBanner />}
-      {!isAuthPage && <InstallPrompt />}
+      <InstallPrompt />
       {!isAuthPage && <UpgradePrompt />}
       {!isAuthPage && <KeyboardShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />}
       {!isAuthPage && <FeedbackEdgeTab />}
       <Toaster />
+      <SonnerToaster />
     </ThemeProvider>
   );
 };

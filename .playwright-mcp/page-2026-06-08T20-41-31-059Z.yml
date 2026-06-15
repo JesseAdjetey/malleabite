@@ -1,0 +1,1836 @@
+- generic:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - button [disabled]:
+                            - img
+                          - generic:
+                            - heading [level=1]: Page One
+                          - button:
+                            - img
+                          - button:
+                            - img
+                          - button:
+                            - img
+                          - button:
+                            - img
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - button:
+                              - img
+                              - generic: Add
+                          - generic:
+                            - generic:
+                              - button:
+                                - img
+                                - text: Select
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic: Alarms
+                                        - generic:
+                                          - generic:
+                                            - button:
+                                              - img
+                                          - button:
+                                            - img
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - textbox:
+                                              - /placeholder: Add reminder… (press Enter)
+                                            - button:
+                                              - img
+                                          - generic:
+                                            - generic:
+                                              - img
+                                              - paragraph: No reminders
+                                              - paragraph: Type above or tap + to add one
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic: To-Do List
+                                        - generic:
+                                          - generic:
+                                            - button:
+                                              - img
+                                          - button:
+                                            - img
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - button:
+                                              - img
+                                              - text: Select
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - img
+                                                - generic:
+                                                  - generic: School Work
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - button:
+                                                  - img
+                                              - textbox:
+                                                - /placeholder: Add a task...
+                                              - button:
+                                                - img
+                                              - button:
+                                                - img
+                                              - button: Add
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic: Eisenhower Matrix
+                                        - generic:
+                                          - generic:
+                                            - button:
+                                              - img
+                                          - button:
+                                            - img
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - generic: Urgent & Important
+                                            - generic: Click to add items
+                                          - generic:
+                                            - generic: Not Urgent & Important
+                                            - generic: Click to add items
+                                          - generic:
+                                            - generic: Urgent & Not Important
+                                            - generic: Click to add items
+                                          - generic:
+                                            - generic: Not Urgent & Not Important
+                                            - generic: Click to add items
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic: My Tasks
+                                        - generic:
+                                          - generic:
+                                            - button:
+                                              - img
+                                          - button:
+                                            - img
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - button:
+                                              - img
+                                              - text: Select
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - img
+                                                - generic:
+                                                  - generic: Get a cake for my cousin
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - img
+                                                - generic:
+                                                  - generic: I Will Trust by Fred Hammond
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - img
+                                                - generic:
+                                                  - generic: Way Maker by Sinach
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - img
+                                                - generic:
+                                                  - generic: You Are Good by Israel Houghton
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - img
+                                                - generic:
+                                                  - generic: Take Me to the King by Tamela Mann
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - img
+                                                - generic:
+                                                  - generic: shopping groceries tomorrow
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - img
+                                                - generic:
+                                                  - generic: Bible Study
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                                - button:
+                                                  - img
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - button:
+                                                  - img
+                                              - textbox:
+                                                - /placeholder: Add a task...
+                                              - button:
+                                                - img
+                                              - button:
+                                                - img
+                                              - button: Add
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic: Booking
+                                        - generic:
+                                          - generic:
+                                            - button:
+                                              - img
+                                          - button:
+                                            - img
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - button:
+                                              - img
+                                              - generic:
+                                                - paragraph: YC talks
+                                                - generic:
+                                                  - img
+                                                  - text: 30min
+                                                  - generic: · Thu 26 Mar, 11:00am
+                                              - img
+                                          - generic:
+                                            - button:
+                                              - img
+                                              - text: Page
+                                            - button:
+                                              - img
+                                              - text: Group meet
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic: Pomodoro
+                                        - generic:
+                                          - generic:
+                                            - button:
+                                              - img
+                                          - button:
+                                            - img
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - img
+                                            - generic:
+                                              - generic: 25:00
+                                              - generic: Focus
+                                          - generic:
+                                            - button:
+                                              - img
+                                              - text: Start
+                                            - button:
+                                              - img
+                                              - text: Reset
+                                            - button:
+                                              - img
+                                          - generic: "Cycles: 0"
+                                          - generic:
+                                            - generic:
+                                              - generic: Focus Target
+                                              - generic: 0/180 min
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - button:
+                                              - img
+                                          - button:
+                                            - img
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - img
+                                            - paragraph: No bookings yet
+                                            - generic:
+                                              - button:
+                                                - img
+                                                - text: Booking page
+                                              - button:
+                                                - img
+                                                - text: Group meet
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - button:
+                                              - img
+                                          - button:
+                                            - img
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - tab [selected]:
+                                              - img
+                                              - text: Assignments
+                                            - tab:
+                                              - img
+                                              - text: Grades
+                                            - tab:
+                                              - img
+                                              - text: Announcements
+                                            - tab:
+                                              - img
+                                              - text: Calendar
+                                          - generic:
+                                            - img
+                                            - generic: "Sync failed: Canvas API error 401: {\"errors\":[{\"message\":\"Expired access token.\",\"expired_at\":\"2026-05-31T23:30:00Z\"}]}"
+                                            - button: Retry
+                                          - generic:
+                                            - img
+                                            - paragraph: All caught up!
+                                            - paragraph: No upcoming or overdue assignments
+                                            - paragraph: Synced 9m ago
+                                            - generic:
+                                              - button:
+                                                - img
+                                                - text: Disconnect Canvas
+                    - generic:
+                      - generic:
+                        - button
+                        - button
+                        - button
+                        - button:
+                          - img
+                      - generic:
+                        - button:
+                          - img
+                        - button:
+                          - img
+                        - button:
+                          - img
+              - generic:
+                - generic [ref=e34]:
+                  - generic [ref=e35]: Beta
+                  - generic [ref=e36]:
+                    - button [ref=e1843] [cursor=pointer]:
+                      - generic [ref=e38]: Today
+                      - generic [ref=e39]: "|"
+                      - generic [ref=e40]: "8"
+                    - generic [ref=e41]:
+                      - button [ref=e42] [cursor=pointer]:
+                        - img [ref=e43]
+                      - generic [ref=e45]:
+                        - generic [ref=e46]: Jun, 2026
+                        - generic [ref=e47]: 7-13
+                      - button [ref=e48] [cursor=pointer]:
+                        - img [ref=e49]
+                    - button [ref=e1844] [cursor=pointer]:
+                      - generic [ref=e52]: A
+                      - generic [ref=e53]: anagbahedem
+                      - img [ref=e54]
+                      - img [ref=e57]
+                    - generic [ref=e59]:
+                      - button [ref=e60] [cursor=pointer]:
+                        - img
+                      - generic [ref=e61]:
+                        - button [disabled]:
+                          - img
+                        - button [disabled]:
+                          - img
+                      - button [ref=e1845] [cursor=pointer]:
+                        - img [ref=e63]
+                      - button [ref=e1846] [cursor=pointer]:
+                        - img [ref=e66]
+                      - button [ref=e70] [cursor=pointer]:
+                        - img
+                      - button [ref=e1847] [cursor=pointer]:
+                        - img [ref=e72]
+                      - link [ref=e1848] [cursor=pointer]:
+                        - /url: /settings
+                        - img
+                        - generic [ref=e75]: Settings
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - button:
+                            - text: Week
+                            - img
+                        - generic:
+                          - generic: "07"
+                          - generic: Sun
+                        - generic:
+                          - generic: "08"
+                          - generic: Mon
+                        - generic:
+                          - generic: "09"
+                          - generic: Tue
+                        - generic:
+                          - generic: "10"
+                          - generic: Wed
+                        - generic:
+                          - generic: "11"
+                          - generic: Thu
+                        - generic:
+                          - generic: "12"
+                          - generic: Fri
+                        - generic:
+                          - generic: "13"
+                          - generic: Sat
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic: All day
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic: Sun 7
+                              - generic: Mon 8
+                              - generic: Tue 9
+                              - generic: Wed 10
+                              - generic: Thu 11
+                              - generic: Fri 12
+                              - generic: Sat 13
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - generic: 12 AM
+                                - generic:
+                                  - generic: 1 AM
+                                - generic:
+                                  - generic: 2 AM
+                                - generic:
+                                  - generic: 3 AM
+                                - generic:
+                                  - generic: 4 AM
+                                - generic:
+                                  - generic: 5 AM
+                                - generic:
+                                  - generic: 6 AM
+                                - generic:
+                                  - generic: 7 AM
+                                - generic:
+                                  - generic: 8 AM
+                                - generic:
+                                  - generic: 9 AM
+                                - generic:
+                                  - generic: 10 AM
+                                - generic:
+                                  - generic: 11 AM
+                                - generic:
+                                  - generic: 12 PM
+                                - generic:
+                                  - generic: 1 PM
+                                - generic:
+                                  - generic: 2 PM
+                                - generic:
+                                  - generic: 3 PM
+                                - generic:
+                                  - generic: 4 PM
+                                - generic:
+                                  - generic: 5 PM
+                                - generic:
+                                  - generic: 6 PM
+                                - generic:
+                                  - generic: 7 PM
+                                - generic:
+                                  - generic: 8 PM
+                                - generic:
+                                  - generic: 9 PM
+                                - generic:
+                                  - generic: 10 PM
+                                - generic:
+                                  - generic: 11 PM
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wake Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bible Study & Prayer
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bath & Brush Teeth
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Breakfast
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Workout Session
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Cool Down & Freshen Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1
+                                        - generic: 09:30 - 11:00 |
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Break (Walk / Stretch)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1 or Course 2
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Lunch & Rest
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Light Review (Notes / Questions)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Free Time / Projects / Errands
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Skills Work / Hobbies
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Dinner & Family Time
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Reading (Books)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wind Down — No Screens
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Sleep
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - img
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Prayer
+                                        - generic:
+                                          - img
+                                          - img
+                                          - img
+                                        - generic:
+                                          - img
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wake Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bible Study & Prayer
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bath & Brush My Teeth
+                                        - generic: 07:45 - 08:15 |
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Breakfast
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Workout Session
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Cool Down & Freshen Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1
+                                        - generic: 09:30 - 11:00 |
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Break (Walk / Stretch)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1 or Course 2
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Lunch & Rest
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Light Review (Notes / Questions)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Free Time / Projects / Errands
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Skills Work / Hobbies
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Dinner & Family Time
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Reading (Books)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wind Down — No Screens
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Sleep
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - img
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Prayer
+                                        - generic:
+                                          - img
+                                          - img
+                                          - img
+                                        - generic:
+                                          - img
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: hiiiii EDITED
+                                        - generic: 03:00 - 04:00 |
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wake Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bible Study & Prayer
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bath & Brush Teeth
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Breakfast
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Workout Session
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Cool Down & Freshen Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1
+                                        - generic: 09:30 - 11:00 |
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Break (Walk / Stretch)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1 or Course 2
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Lunch & Rest
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Light Review (Notes / Questions)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Free Time / Projects / Errands
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Skills Work / Hobbies
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Dinner & Family Time
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Reading (Books)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wind Down — No Screens
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Sleep
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - img
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Prayer
+                                        - generic:
+                                          - img
+                                          - img
+                                          - img
+                                        - generic:
+                                          - img
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wake Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bible Study & Prayer
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bath & Brush Teeth
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Breakfast
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Workout Session
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Cool Down & Freshen Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Break (Walk / Stretch)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1 or Course 2
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Lunch & Rest
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Light Review (Notes / Questions)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Free Time / Projects / Errands
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Skills Work / Hobbies
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Dinner & Family Time
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Reading (Books)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wind Down — No Screens
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Sleep
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - img
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Prayer
+                                        - generic:
+                                          - img
+                                          - img
+                                          - img
+                                        - generic:
+                                          - img
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wake Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bible Study & Prayer
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bath & Brush Teeth
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Breakfast
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Workout Session
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Cool Down & Freshen Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Break (Walk / Stretch)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1 or Course 2
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Lunch & Rest
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Light Review (Notes / Questions)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Free Time / Projects / Errands
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Skills Work / Hobbies
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Dinner & Family Time
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Reading (Books)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wind Down — No Screens
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Sleep
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - img
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Prayer
+                                        - generic:
+                                          - img
+                                          - img
+                                          - img
+                                        - generic:
+                                          - img
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wake Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bible Study & Prayer
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bath & Brush Teeth
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Breakfast
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Workout Session
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Cool Down & Freshen Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Break (Walk / Stretch)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1 or Course 2
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Lunch & Rest
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Light Review (Notes / Questions)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Free Time / Projects / Errands
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Skills Work / Hobbies
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Dinner & Family Time
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Reading (Books)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wind Down — No Screens
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Sleep
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - img
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Prayer
+                                        - generic:
+                                          - img
+                                          - img
+                                          - img
+                                        - generic:
+                                          - img
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wake Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bible Study & Prayer
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Bath & Brush Teeth
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Breakfast
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Workout Session
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Cool Down & Freshen Up
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Break (Walk / Stretch)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Study — Course 1 or Course 2
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Lunch & Rest
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Light Review (Notes / Questions)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Free Time / Projects / Errands
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Skills Work / Hobbies
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Dinner & Family Time
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Reading (Books)
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Wind Down — No Screens
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Sleep
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - img
+                                        - button:
+                                          - img
+                                      - generic:
+                                        - generic:
+                                          - generic: Prayer
+                                        - generic:
+                                          - img
+                                          - img
+                                          - img
+                                        - generic:
+                                          - img
+                    - button:
+                      - img
+                - generic:
+                  - img
+                  - generic:
+                    - generic: Press
+                    - generic: C
+                    - generic: — Create a new event
+    - button
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - paragraph: vent to us.
+              - paragraph: what's frustrating? what's missing? what broke?
+            - paragraph: anagbahedem@gmail.com
+          - generic:
+            - textbox:
+              - /placeholder: type here, don't hold back...
+            - generic:
+              - generic: ⌘ + Enter to send
+              - button [disabled]: send it →
+        - generic:
+          - generic: ✦
+          - generic: b
+    - list
+  - dialog:
+    - generic:
+      - heading [level=2]: hiiiii EDITED
+    - generic:
+      - generic:
+        - img
+        - generic:
+          - text: Date
+          - paragraph: Tuesday, June 9, 2026
+      - generic:
+        - img
+        - generic:
+          - text: Time
+          - paragraph: 3:00 AM - 4:00 AM
+      - generic:
+        - button:
+          - img
+          - generic: Locked
+    - generic:
+      - generic:
+        - button: Delete
+      - generic:
+        - button: Edit
+    - button:
+      - img
+      - generic: Close
+  - dialog "Edit Recurring Event" [ref=e1882]:
+    - generic [ref=e1883]:
+      - heading "Edit Recurring Event" [level=2] [ref=e1884]:
+        - img [ref=e1885]
+        - text: Edit Recurring Event
+      - paragraph [ref=e1890]: This event repeats regularly. Choose which occurrences to edit.
+    - generic [ref=e1891]:
+      - generic [ref=e1892]:
+        - generic [ref=e1893]: hiiiii EDITED
+        - generic [ref=e1894]:
+          - img [ref=e1895]
+          - text: Tuesday, June 9, 2026
+      - radiogroup [ref=e1897]:
+        - generic [ref=e1898] [cursor=pointer]:
+          - radio "This event only Only change this occurrence on Jun 9" [checked] [ref=e1899]:
+            - img [ref=e1901]
+          - generic [ref=e1903]:
+            - generic [ref=e1904]: This event only
+            - generic [ref=e1905]: Only change this occurrence on Jun 9
+        - generic [ref=e1906] [cursor=pointer]:
+          - radio "This and following events Change this and all future occurrences" [ref=e1907]
+          - generic [ref=e1908]:
+            - generic [ref=e1909]: This and following events
+            - generic [ref=e1910]: Change this and all future occurrences
+        - generic [ref=e1911] [cursor=pointer]:
+          - radio "All events Change all occurrences in the series" [ref=e1912]
+          - generic [ref=e1913]:
+            - generic [ref=e1914]: All events
+            - generic [ref=e1915]: Change all occurrences in the series
+    - generic [ref=e1916]:
+      - button "Cancel" [active] [ref=e1917] [cursor=pointer]
+      - button "Save" [ref=e1918] [cursor=pointer]
+    - button "Close" [ref=e1919] [cursor=pointer]:
+      - img [ref=e1920]
+      - generic [ref=e1923]: Close

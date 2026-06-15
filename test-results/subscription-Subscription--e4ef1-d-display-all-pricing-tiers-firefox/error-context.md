@@ -1,0 +1,183 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - button "Back" [ref=e7] [cursor=pointer]:
+      - img
+      - text: Back
+    - generic [ref=e8]:
+      - generic [ref=e9]:
+        - generic [ref=e10]:
+          - img [ref=e11]
+          - text: Pricing
+        - heading "Choose Your Perfect Plan" [level=1] [ref=e14]
+        - paragraph [ref=e15]: Start free, upgrade when you need more. No credit card required.
+      - generic [ref=e16]:
+        - generic [ref=e17]: Monthly
+        - switch "Monthly Yearly" [ref=e18] [cursor=pointer]
+        - generic [ref=e19]:
+          - generic [ref=e20]: Yearly
+          - generic [ref=e21]: "-17%"
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - generic [ref=e24]:
+            - generic [ref=e25]:
+              - img [ref=e26]
+              - heading "Free" [level=3] [ref=e28]
+            - generic [ref=e29]:
+              - generic [ref=e30]: $0
+              - generic [ref=e31]: /month
+            - paragraph [ref=e32]: Perfect for getting started
+          - list [ref=e34]:
+            - listitem [ref=e35]:
+              - img [ref=e36]
+              - generic [ref=e38]: 50 events per month
+            - listitem [ref=e39]:
+              - img [ref=e40]
+              - generic [ref=e42]: 3 productivity modules
+            - listitem [ref=e43]:
+              - img [ref=e44]
+              - generic [ref=e46]: 10 AI requests per month
+            - listitem [ref=e47]:
+              - img [ref=e48]
+              - generic [ref=e50]: Basic analytics
+            - listitem [ref=e51]:
+              - img [ref=e52]
+              - generic [ref=e54]: Community support
+          - button "Get Started" [ref=e56] [cursor=pointer]
+        - generic [ref=e57]:
+          - generic [ref=e59]: Most Popular
+          - generic [ref=e60]:
+            - generic [ref=e61]:
+              - img [ref=e62]
+              - heading "Pro" [level=3] [ref=e65]
+            - generic [ref=e66]:
+              - generic [ref=e67]: $9.99
+              - generic [ref=e68]: /month
+            - paragraph [ref=e69]: For power users
+          - list [ref=e71]:
+            - listitem [ref=e72]:
+              - img [ref=e73]
+              - generic [ref=e75]: Unlimited events
+            - listitem [ref=e76]:
+              - img [ref=e77]
+              - generic [ref=e79]: All productivity modules
+            - listitem [ref=e80]:
+              - img [ref=e81]
+              - generic [ref=e83]: Unlimited AI requests
+            - listitem [ref=e84]:
+              - img [ref=e85]
+              - generic [ref=e87]: Advanced analytics & insights
+            - listitem [ref=e88]:
+              - img [ref=e89]
+              - generic [ref=e91]: Custom templates
+            - listitem [ref=e92]:
+              - img [ref=e93]
+              - generic [ref=e95]: Priority support
+            - listitem [ref=e96]:
+              - img [ref=e97]
+              - generic [ref=e99]: 5GB storage
+          - button "Upgrade to Pro" [ref=e101] [cursor=pointer]
+        - generic [ref=e102]:
+          - generic [ref=e103]:
+            - generic [ref=e104]:
+              - img [ref=e105]
+              - heading "Teams" [level=3] [ref=e110]
+            - generic [ref=e111]:
+              - generic [ref=e112]: $7
+              - generic [ref=e113]: /user/month
+            - paragraph [ref=e114]: Minimum 2 users
+            - paragraph [ref=e115]: For teams & organizations
+          - list [ref=e117]:
+            - listitem [ref=e118]:
+              - img [ref=e119]
+              - generic [ref=e121]: Everything in Pro
+            - listitem [ref=e122]:
+              - img [ref=e123]
+              - generic [ref=e125]: Shared team workspaces
+            - listitem [ref=e126]:
+              - img [ref=e127]
+              - generic [ref=e129]: Team calendar views
+            - listitem [ref=e130]:
+              - img [ref=e131]
+              - generic [ref=e133]: Member management
+            - listitem [ref=e134]:
+              - img [ref=e135]
+              - generic [ref=e137]: Team analytics
+            - listitem [ref=e138]:
+              - img [ref=e139]
+              - generic [ref=e141]: Admin controls
+            - listitem [ref=e142]:
+              - img [ref=e143]
+              - generic [ref=e145]: 20GB shared storage
+          - button "Contact Sales" [ref=e147] [cursor=pointer]
+      - generic [ref=e148]:
+        - heading "Frequently Asked Questions" [level=2] [ref=e149]
+        - generic [ref=e150]:
+          - generic [ref=e151]:
+            - heading "Can I change plans anytime?" [level=3] [ref=e152]
+            - paragraph [ref=e153]: Yes! You can upgrade, downgrade, or cancel your subscription at any time. Changes take effect at the end of your current billing period.
+          - generic [ref=e154]:
+            - heading "What payment methods do you accept?" [level=3] [ref=e155]
+            - paragraph [ref=e156]: We accept all major credit cards (Visa, Mastercard, American Express) and debit cards through our secure payment processor, Stripe.
+          - generic [ref=e157]:
+            - heading "Is there a money-back guarantee?" [level=3] [ref=e158]
+            - paragraph [ref=e159]: Yes! We offer a 30-day money-back guarantee on annual plans. If you're not satisfied, we'll refund your payment, no questions asked.
+          - generic [ref=e160]:
+            - heading "What happens to my data if I downgrade?" [level=3] [ref=e161]
+            - paragraph [ref=e162]: Your data is never deleted. If you downgrade to Free, you'll keep all your existing data but won't be able to create new items beyond the free tier limits.
+  - button [ref=e163]
+  - generic [ref=e165]:
+    - generic [ref=e166]:
+      - generic [ref=e167]:
+        - generic [ref=e168]:
+          - img [ref=e169]
+          - heading "Cookie Consent" [level=3] [ref=e176]
+        - button [ref=e177] [cursor=pointer]:
+          - img
+      - paragraph [ref=e178]: We value your privacy
+    - generic [ref=e179]:
+      - paragraph [ref=e180]: We use cookies and similar technologies to provide essential functionality, improve your experience, and analyze usage patterns. By clicking "Accept All," you consent to our use of cookies.
+      - generic [ref=e181]:
+        - button "Accept All" [ref=e182] [cursor=pointer]
+        - button "Decline Optional" [ref=e183] [cursor=pointer]
+        - link "Learn More" [ref=e184] [cursor=pointer]:
+          - /url: /legal/privacy
+      - paragraph [ref=e185]:
+        - text: Read our
+        - link "Privacy Policy" [ref=e186] [cursor=pointer]:
+          - /url: /legal/privacy
+        - text: and
+        - link "Terms of Service" [ref=e187] [cursor=pointer]:
+          - /url: /legal/terms
+        - text: for more information.
+  - generic [ref=e189]:
+    - img [ref=e191]
+    - generic [ref=e195]:
+      - heading "Install Malleabite" [level=3] [ref=e196]
+      - paragraph [ref=e197]: Install our app for offline access and a better experience
+      - generic [ref=e198]:
+        - button "Install" [ref=e199] [cursor=pointer]
+        - button "Not now" [ref=e200] [cursor=pointer]
+    - button [ref=e201] [cursor=pointer]:
+      - img
+  - generic [ref=e203]:
+    - generic [ref=e204]:
+      - generic [ref=e205]:
+        - generic [ref=e206]:
+          - paragraph [ref=e207]: vent to us.
+          - paragraph [ref=e208]: what's frustrating? what's missing? what broke?
+        - paragraph [ref=e209]: anonymous
+      - generic [ref=e210]:
+        - textbox "type here, don't hold back..." [ref=e211]
+        - generic [ref=e212]:
+          - generic [ref=e213]: ⌘ + Enter to send
+          - button "send it →" [disabled]
+    - generic [ref=e214]:
+      - generic [ref=e215]: ✦
+      - generic [ref=e216]: what broke tod
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+```

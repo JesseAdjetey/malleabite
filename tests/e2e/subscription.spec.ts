@@ -7,13 +7,13 @@ test.describe('Subscription Flow', () => {
 
   test('should display all pricing tiers', async ({ page }) => {
     // Check for Free tier
-    await expect(page.locator('text=Free')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Free', exact: true })).toBeVisible();
     
     // Check for Pro tier
-    await expect(page.locator('text=Pro')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Pro', exact: true })).toBeVisible();
     
     // Check for Teams tier
-    await expect(page.locator('text=Teams')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Teams', exact: true })).toBeVisible();
   });
 
   test('should toggle between monthly and yearly pricing', async ({ page }) => {
@@ -42,7 +42,7 @@ test.describe('Subscription Flow', () => {
 
   test('should show feature comparison', async ({ page }) => {
     // Free tier features
-    await expect(page.locator('text=50 events/month')).toBeVisible();
+    await expect(page.locator('text=50 events per month')).toBeVisible();
     
     // Pro tier features
     await expect(page.locator('text=Unlimited events')).toBeVisible();

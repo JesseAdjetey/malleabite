@@ -1,0 +1,165 @@
+# Page snapshot
+
+```yaml
+- generic:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic [ref=e1]:
+                  - generic [ref=e2]: Beta
+                  - generic [ref=e3]:
+                    - button [ref=e4] [cursor=pointer]:
+                      - generic [ref=e5]: Today
+                      - generic [ref=e6]: "|"
+                      - generic [ref=e7]: "15"
+                    - generic [ref=e8]:
+                      - button [ref=e9] [cursor=pointer]:
+                        - img [ref=e10]
+                      - generic [ref=e13]: Jun, 2026
+                      - button [ref=e14] [cursor=pointer]:
+                        - img [ref=e15]
+                    - button [ref=e17] [cursor=pointer]:
+                      - generic [ref=e18]: T
+                      - img [ref=e19]
+                      - img [ref=e22]
+                    - generic [ref=e24]:
+                      - button [ref=e25] [cursor=pointer]:
+                        - img
+                      - generic [ref=e26]:
+                        - button [disabled]:
+                          - img
+                        - button [disabled]:
+                          - img
+                      - button [ref=e27] [cursor=pointer]:
+                        - img [ref=e28]
+                      - button [ref=e30] [cursor=pointer]:
+                        - img [ref=e31]
+                      - button [ref=e35] [cursor=pointer]:
+                        - img
+                      - button [ref=e36] [cursor=pointer]:
+                        - img [ref=e37]
+                      - link [ref=e39] [cursor=pointer]:
+                        - /url: /settings
+                        - img
+                        - generic [ref=e40]: Settings
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - button:
+                            - img
+                          - heading [level=2]: June 2026
+                          - button:
+                            - img
+                        - generic:
+                          - generic: S
+                          - generic: M
+                          - generic: T
+                          - generic: W
+                          - generic: T
+                          - generic: F
+                          - generic: S
+                        - generic:
+                          - generic:
+                            - button [disabled]
+                            - button:
+                              - generic: "1"
+                            - button:
+                              - generic: "2"
+                            - button:
+                              - generic: "3"
+                            - button:
+                              - generic: "4"
+                            - button:
+                              - generic: "5"
+                            - button:
+                              - generic: "6"
+                            - button:
+                              - generic: "7"
+                            - button:
+                              - generic: "8"
+                            - button:
+                              - generic: "9"
+                            - button:
+                              - generic: "10"
+                            - button:
+                              - generic: "11"
+                            - button:
+                              - generic: "12"
+                            - button:
+                              - generic: "13"
+                            - button:
+                              - generic: "14"
+                            - button:
+                              - generic: "15"
+                            - button:
+                              - generic: "16"
+                            - button:
+                              - generic: "17"
+                            - button:
+                              - generic: "18"
+                            - button:
+                              - generic: "19"
+                            - button:
+                              - generic: "20"
+                            - button:
+                              - generic: "21"
+                            - button:
+                              - generic: "22"
+                            - button:
+                              - generic: "23"
+                            - button:
+                              - generic: "24"
+                            - button:
+                              - generic: "25"
+                            - button:
+                              - generic: "26"
+                            - button:
+                              - generic: "27"
+                            - button:
+                              - generic: "28"
+                            - button:
+                              - generic: "29"
+                            - button:
+                              - generic: "30"
+                        - button:
+                          - img
+                  - generic:
+                    - img
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - button [disabled]:
+                              - img
+                            - generic:
+                              - generic: Main
+                              - generic: Page 1 of 1
+                            - button [disabled]:
+                              - img
+                          - generic:
+                            - generic:
+                              - generic: Add a module to get started.
+                          - generic:
+                            - button:
+                              - img
+                              - text: Add Module
+    - list
+    - region "Notifications alt+T"
+  - dialog "Error Loading Event" [active] [ref=e43]:
+    - heading "Error Loading Event" [level=2] [ref=e45]:
+      - img [ref=e46]
+      - text: Error Loading Event
+    - generic [ref=e48]:
+      - paragraph [ref=e49]: There was an error loading this event's details. The event data may be corrupted.
+      - generic [ref=e50]: Cannot access 'isRecurringEvent' before initialization
+    - button "Close" [ref=e52] [cursor=pointer]
+    - button "Close" [ref=e53] [cursor=pointer]:
+      - img [ref=e54]
+      - generic [ref=e57]: Close
+```

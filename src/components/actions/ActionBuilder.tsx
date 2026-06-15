@@ -238,6 +238,7 @@ export function ActionBuilder({ actions, onChange }: ActionBuilderProps) {
       case 'start_pomodoro': return (a: MallyAction) => a.pomodoroLabel ? `Focus: ${a.pomodoroLabel}` : `Focus ${a.pomodoroMinutes ?? 25}min`;
       case 'create_todo': return (a: MallyAction) => a.todoTitle || 'New task';
       case 'show_reminder': return (a: MallyAction) => a.message || 'Reminder';
+      case 'open_shortcut': return (a: MallyAction) => a.shortcutName ? `Shortcut: ${a.shortcutName}` : 'Run Shortcut';
     }
   };
 

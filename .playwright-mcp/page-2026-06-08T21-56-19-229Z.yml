@@ -1,0 +1,20 @@
+- generic [ref=e2]:
+  - img [ref=e5]
+  - button [ref=e7]
+  - generic [ref=e9]:
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - generic [ref=e12]:
+          - paragraph [ref=e13]: vent to us.
+          - paragraph [ref=e14]: what's frustrating? what's missing? what broke?
+        - paragraph [ref=e15]: anonymous
+      - generic [ref=e16]:
+        - textbox "type here, don't hold back..." [ref=e17]
+        - generic [ref=e18]:
+          - generic [ref=e19]: ⌘ + Enter to send
+          - button "send it →" [disabled]
+    - generic [ref=e20]:
+      - generic [ref=e21]: ✦
+      - generic [ref=e22]: wha
+  - region "Notifications (F8)":
+    - list

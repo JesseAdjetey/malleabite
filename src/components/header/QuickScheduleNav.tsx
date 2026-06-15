@@ -17,7 +17,7 @@ export default function QuickScheduleNav() {
           variant="ghost"
           size="icon"
           onClick={() => navigate('/quick-schedule')}
-          className="light-mode:hover:bg-gray-200 dark-mode:hover:bg-white/10"
+          className="hover:bg-gray-200 dark:hover:bg-white/10"
         >
           <Zap className="h-5 w-5 text-yellow-500" />
         </Button>

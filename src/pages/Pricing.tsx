@@ -284,25 +284,25 @@ export default function Pricing() {
             Frequently Asked Questions
           </h2>
           <div className="space-y-4 sm:space-y-6">
-            <div>
+            <div data-testid="faq-item">
               <h3 className="font-semibold text-sm sm:text-base mb-1 sm:mb-2">Can I change plans anytime?</h3>
               <p className="text-muted-foreground text-sm sm:text-base">
                 Yes! You can upgrade, downgrade, or cancel your subscription at any time. Changes take effect at the end of your current billing period.
               </p>
             </div>
-            <div>
+            <div data-testid="faq-item">
               <h3 className="font-semibold text-sm sm:text-base mb-1 sm:mb-2">What payment methods do you accept?</h3>
               <p className="text-muted-foreground text-sm sm:text-base">
                 We accept all major credit cards (Visa, Mastercard, American Express) and debit cards through our secure payment processor, Stripe.
               </p>
             </div>
-            <div>
+            <div data-testid="faq-item">
               <h3 className="font-semibold text-sm sm:text-base mb-1 sm:mb-2">Is there a money-back guarantee?</h3>
               <p className="text-muted-foreground text-sm sm:text-base">
                 Yes! We offer a 30-day money-back guarantee on annual plans. If you're not satisfied, we'll refund your payment, no questions asked.
               </p>
             </div>
-            <div>
+            <div data-testid="faq-item">
               <h3 className="font-semibold text-sm sm:text-base mb-1 sm:mb-2">What happens to my data if I downgrade?</h3>
               <p className="text-muted-foreground text-sm sm:text-base">
                 Your data is never deleted. If you downgrade to Free, you'll keep all your existing data but won't be able to create new items beyond the free tier limits.

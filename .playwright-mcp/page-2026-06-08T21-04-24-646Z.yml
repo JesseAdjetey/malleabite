@@ -1,0 +1,51 @@
+- generic [ref=e2]:
+  - img [ref=e5]
+  - button [ref=e8]
+  - generic [ref=e9]:
+    - button "Minimize" [ref=e10] [cursor=pointer]:
+      - img [ref=e11]
+    - generic [ref=e17]:
+      - button "Add todo" [ref=e18] [cursor=pointer]:
+        - img [ref=e19]
+        - generic [ref=e22]: Add todo
+      - button "New event" [ref=e23] [cursor=pointer]:
+        - img [ref=e24]
+        - generic [ref=e26]: New event
+      - button "Set alarm" [ref=e27] [cursor=pointer]:
+        - img [ref=e28]
+        - generic [ref=e31]: Set alarm
+      - button "Remind me" [ref=e32] [cursor=pointer]:
+        - img [ref=e33]
+        - generic [ref=e36]: Remind me
+      - button "Reschedule" [ref=e37] [cursor=pointer]:
+        - img [ref=e38]
+        - generic [ref=e43]: Reschedule
+    - generic [ref=e45]:
+      - button [ref=e46] [cursor=pointer]:
+        - img [ref=e47]
+      - textbox "Ask Mally anything... (@ to reference)" [ref=e52]
+      - button "Mally settings" [ref=e53] [cursor=pointer]:
+        - img [ref=e54]
+      - button [disabled] [ref=e57]:
+        - img [ref=e58]
+      - button "Hold to talk to Mally [ Q ]" [ref=e61] [cursor=pointer]:
+        - img [ref=e62]
+      - button "Click to dictate text" [ref=e63] [cursor=pointer]:
+        - img [ref=e64]
+  - generic [ref=e68]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - generic [ref=e71]:
+          - paragraph [ref=e72]: vent to us.
+          - paragraph [ref=e73]: what's frustrating? what's missing? what broke?
+        - paragraph [ref=e74]: anonymous
+      - generic [ref=e75]:
+        - textbox "type here, don't hold back..." [ref=e76]
+        - generic [ref=e77]:
+          - generic [ref=e78]: ⌘ + Enter to send
+          - button "send it →" [disabled]
+    - generic [ref=e79]:
+      - generic [ref=e80]: ✦
+      - generic [ref=e81]: what broke
+  - region "Notifications (F8)":
+    - list

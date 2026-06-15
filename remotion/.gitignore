@@ -1,0 +1,16 @@
+node_modules/
+out/
+
+# Capture harness — scaffolding only, references a private Chrome profile/account.
+# Never commit it or any browser profile / session / cookie data.
+capture/
+
+# Real screenshots contain private calendar data (event titles, account emails).
+# The video uses them locally via staticFile() but they must not be pushed.
+public/real-*.png
+public/real/
+public/mally-base.png
+public/sidebar-base.png
+public/sidebar-after.png
+public/todo-drag-base.png
+images/

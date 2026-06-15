@@ -8,15 +8,34 @@ import { initSentry } from './lib/sentry';
 import { initPostHog } from './lib/posthog';
 import { isNative } from './lib/platform';
 
-// During local/dev debugging we do not want a stale PWA bundle masking UI changes.
-// Keep SW only for production web builds.
 if (!isNative && 'serviceWorker' in navigator) {
-  if (import.meta.env.PROD) {
-    window.addEventListener('load', () => {
+  // In test environments, only enable SW if ?enable-sw=true is present in URL or sessionStorage
+  const shouldEnableSW = import.meta.env.PROD || (
+    navigator.webdriver && (
+      window.location.search.includes('enable-sw=true') ||
+      (() => {
+        try { return sessionStorage.getItem('enable-sw') === 'true'; } catch { return false; }
+      })()
+    )
+  );
+
+  if (shouldEnableSW) {
+    try {
+      if (window.location.search.includes('enable-sw=true')) {
+        sessionStorage.setItem('enable-sw', 'true');
+      }
+    } catch (e) {}
+
+    const register = () => {
       registerServiceWorker().catch((error) => {
         console.error('Service worker registration failed:', error);
       });
-    });
+    };
+    if (document.readyState === 'complete') {
+      register();
+    } else {
+      window.addEventListener('load', register);
+    }
   } else {
     unregisterServiceWorker().catch((error) => {
       console.error('Service worker unregistration failed:', error);

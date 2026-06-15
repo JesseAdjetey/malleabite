@@ -16,6 +16,8 @@ import { Loader2 } from 'lucide-react';
 import { haptics } from '@/lib/haptics';
 import { motion } from 'framer-motion';
 import { springs } from '@/lib/animations';
+import { useUsageLimits } from '@/hooks/use-usage-limits';
+import { Button } from '@/components/ui/button';
 
 const categories = [
   { id: 'all', label: 'All', emoji: '📋' },
@@ -26,6 +28,9 @@ const categories = [
 ];
 
 export default function Templates() {
+  const { limits, loading: limitsLoading } = useUsageLimits();
+  const navigate = useNavigate();
+
   const {
     filteredTemplates,
     favoriteTemplates,
@@ -37,12 +42,48 @@ export default function Templates() {
     useTemplate,
   } = useTemplates();
 
+  if (limitsLoading) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-background">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!limits.canUseRecurring) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-background px-4 text-center">
+        <div className="max-w-md mx-auto space-y-6">
+          <div className="relative">
+            <div className="absolute -inset-2 bg-gradient-to-r from-yellow-500 to-amber-500 rounded-2xl blur-xl opacity-40 animate-pulse" />
+            <div className="relative bg-gray-950 p-4 rounded-2xl border border-yellow-500/30 inline-block">
+              <LayoutTemplate className="h-12 w-12 text-yellow-500 animate-bounce" />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <h1 className="text-3xl font-bold tracking-tight">Unlock Custom Templates</h1>
+            <p className="text-muted-foreground text-sm">
+              Event templates allow you to save your recurring activities and schedule them in one click. Upgrade to Pro to create unlimited custom templates.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Button onClick={() => navigate('/')} variant="ghost" className="rounded-xl">
+              Back to Dashboard
+            </Button>
+            <Button onClick={() => navigate('/pricing')} className="rounded-xl bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 text-black font-semibold border-none">
+              View Premium Plans
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const [showForm, setShowForm] = useState(false);
   const [editingTemplate, setEditingTemplate] = useState<EventTemplate | undefined>();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [showSearch, setShowSearch] = useState(false);
-  const navigate = useNavigate();
 
   const filteredBySearch = filteredTemplates.filter((template) => {
     const matchesSearch =

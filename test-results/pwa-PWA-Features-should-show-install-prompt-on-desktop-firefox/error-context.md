@@ -1,0 +1,97 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e7]:
+    - generic [ref=e8]: Beta
+    - generic [ref=e9]:
+      - banner [ref=e10]:
+        - button "Toggle theme" [ref=e12] [cursor=pointer]:
+          - img [ref=e13]
+        - img "Malleabite Logo" [ref=e16]
+        - generic [ref=e17]:
+          - generic [ref=e18] [cursor=pointer]:
+            - checkbox "Keep me signed in" [checked] [ref=e19]
+            - generic [ref=e20]: Keep me signed in
+          - button "Sign in Google" [ref=e21] [cursor=pointer]:
+            - img
+            - generic [ref=e22]: Sign in
+            - generic [ref=e23]: Google
+      - main [ref=e24]:
+        - generic [ref=e25]:
+          - heading "M _" [level=1] [ref=e27]:
+            - text: M
+            - generic [ref=e28]: _
+          - paragraph [ref=e29]: Malleabite is a unified smart planner that combines your daily to-do lists, routines, and external schedules into a single customizable workspace.
+        - generic [ref=e30]:
+          - generic [ref=e31]:
+            - generic [ref=e32]:
+              - img [ref=e35]
+              - img [ref=e47]
+              - img [ref=e50]
+              - img [ref=e54]
+              - img [ref=e57]
+            - generic [ref=e60]:
+              - heading "Modular Ecosystem" [level=3] [ref=e61]:
+                - img [ref=e62]
+                - text: Modular Ecosystem
+              - paragraph [ref=e65]: Time management tools compacted into distinct modules that deeply integrate. Watch a simple to-do list item seamlessly transform into a scheduled calendar event, which instantly spawns an automated reminder.
+          - generic [ref=e66]:
+            - img [ref=e70]
+            - generic [ref=e75]:
+              - heading "Conversational Control" [level=3] [ref=e76]:
+                - img [ref=e77]
+                - text: Conversational Control
+              - paragraph [ref=e79]: Communicate with your time management tools using natural language, exactly like messaging a friend. Use your voice or WhatsApp to intuitively manage your schedule, book meetings, and organize tasks.
+          - generic [ref=e80]:
+            - generic [ref=e81]:
+              - img "Google Calendar" [ref=e84]
+              - img [ref=e86]
+              - img [ref=e92]
+            - generic [ref=e103]:
+              - heading "Calendar Sync" [level=3] [ref=e104]:
+                - img [ref=e105]
+                - text: Calendar Sync
+              - paragraph [ref=e110]: Connect your calendars for full two-way sync — view, create, edit, and delete events directly from your Malleabite workspace without ever switching tabs.
+          - generic [ref=e111]:
+            - generic [ref=e114]:
+              - generic [ref=e115]:
+                - generic [ref=e116]: B
+                - generic [ref=e117]: ⌥+Drag
+              - img [ref=e119]
+              - generic [ref=e129]:
+                - generic [ref=e130]: ⇧+Click
+                - generic [ref=e131]:
+                  - img [ref=e132]
+                  - generic [ref=e134]: Actions
+            - generic [ref=e135]:
+              - heading "Calendar, Your Way" [level=3] [ref=e136]:
+                - img [ref=e137]
+                - text: Calendar, Your Way
+              - paragraph [ref=e147]: Built for speed. Bulk-select events with B, multi-pick with ⇧+Click, duplicate with ⌥+Drag, and trigger automated Mally Actions before events start — interactions you won't find anywhere else.
+        - generic [ref=e148]:
+          - button "Prefer to use email?" [ref=e149] [cursor=pointer]:
+            - generic [ref=e150]: Prefer to use email?
+            - img [ref=e151]
+          - generic [ref=e153]:
+            - generic [ref=e154]:
+              - generic [ref=e155]:
+                - text: Email
+                - textbox "Email" [ref=e156]:
+                  - /placeholder: jane@example.com
+              - generic [ref=e157]:
+                - text: Password
+                - textbox "Password" [ref=e158]:
+                  - /placeholder: ••••••••
+              - button "Sign In" [ref=e159] [cursor=pointer]:
+                - generic [ref=e160]: Sign In
+            - button "Don't have an account? Sign up" [ref=e162] [cursor=pointer]
+      - contentinfo [ref=e163]:
+        - link "Privacy Policy" [ref=e164] [cursor=pointer]:
+          - /url: https://malleabite.com/legal/privacy
+        - link "Terms of Service" [ref=e165] [cursor=pointer]:
+          - /url: https://malleabite.com/legal/terms
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+```

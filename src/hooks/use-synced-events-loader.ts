@@ -40,15 +40,16 @@ function syncedToCalendarEvent(synced: SyncedCalendarEvent): CalendarEventType {
     calendarId: synced.calendarId,
     source: synced.source === 'google' ? 'google' : synced.source === 'microsoft' ? 'microsoft' : 'malleabite',
     googleEventId: synced.source === 'google' ? synced.externalId : undefined,
-    isLocked: true, // Synced events are read-only in the local calendar
+    recurrenceParentId: synced.recurringEventId ? `synced_${synced.calendarId}_${synced.recurringEventId}` : undefined,
+    isLocked: synced.source !== 'google', // Synced events are read-only in the local calendar except Google
     attendees: synced.attendees?.map(a => ({
       email: a.email,
       displayName: a.name,
       responseStatus: a.status,
     })),
-    // Map recurring info if present
-    isRecurring: !!synced.recurring,
-    recurrenceRule: synced.recurring
+    // Map recurring info if present (if we don't have a parent, we are the master event)
+    isRecurring: !synced.recurringEventId && !!synced.recurring,
+    recurrenceRule: (!synced.recurringEventId && synced.recurring)
       ? {
           frequency: synced.recurring.frequency,
           interval: 1,

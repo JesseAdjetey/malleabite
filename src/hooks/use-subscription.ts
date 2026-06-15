@@ -55,15 +55,18 @@ export function useSubscription() {
               ? data.currentPeriodEnd.toDate()
               : new Date(data.currentPeriodEnd);
 
+            const rawPlanId = data.planId || 'FREE';
+            const planId = rawPlanId.toUpperCase().replace('-', '_') as SubscriptionPlanId;
+
             const sub: Subscription = {
-              planId: data.planId as SubscriptionPlanId,
+              planId,
               status: data.status,
               currentPeriodEnd,
               cancelAtPeriodEnd: data.cancelAtPeriodEnd,
               isActive: data.status === 'active' || data.status === 'trialing',
-              isFree: data.planId === 'free',
-              isPro: data.planId === 'pro' || data.planId === 'pro-annual',
-              isTeams: data.planId === 'teams',
+              isFree: planId === 'FREE',
+              isPro: planId === 'PRO' || planId === 'PRO_ANNUAL',
+              isTeams: planId === 'TEAMS',
               stripeCustomerId: data.stripeCustomerId,
               stripeSubscriptionId: data.stripeSubscriptionId,
             };
@@ -82,13 +85,13 @@ export function useSubscription() {
                 : new Date(data.currentPeriodEnd);
 
               setSubscription({
-                planId: 'PRO',
+                planId: 'FREE',
                 status: 'active',
-                currentPeriodEnd: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+                currentPeriodEnd,
                 cancelAtPeriodEnd: false,
                 isActive: true,
-                isFree: false,
-                isPro: true,
+                isFree: true,
+                isPro: false,
                 isTeams: false,
               });
             }
@@ -110,7 +113,7 @@ export function useSubscription() {
     );
 
     return () => unsubscribe();
-  }, [user]);
+  }, [user?.uid]);
 
   return {
     subscription,

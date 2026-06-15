@@ -1,5 +1,3 @@
-// src/components/day-view.tsx
-
 import React, { useEffect, useState, useMemo, useDeferredValue } from "react";
 import dayjs from "dayjs";
 import { useDateStore, useEventStore } from "@/lib/store";
@@ -10,7 +8,7 @@ import DayHeader from "./day-view/DayHeader";
 import TimeSlotsGrid from "./day-view/TimeSlotsGrid";
 import { useEventCRUD } from "@/hooks/use-event-crud";
 import { CalendarEventType } from "@/lib/stores/types";
-import { toast } from "@/components/ui/use-toast";
+import { toast } from "sonner";
 import { useBulkSelection } from "@/hooks/use-bulk-selection";
 import { BulkActionToolbar } from "@/components/calendar";
 import { generateRecurringInstances } from "@/lib/utils/recurring-events";
@@ -20,9 +18,11 @@ import TodoLinkedWarningDialog from "@/components/calendar/integration/TodoLinke
 import { useCalendarFilterStore } from "@/lib/stores/calendar-filter-store";
 import { useTemplateModeStore } from "@/lib/stores/template-mode-store";
 import { DayAllDayRow, splitAllDayEvents } from "@/components/calendar/AllDaySection";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { MobileDayView } from "@/components/calendar/mobile/MobileDayView";
 
 const DayView = () => {
-  const { userSelectedDate } = useDateStore();
+  const { userSelectedDate, setDate, setMonth } = useDateStore();
   // Field selectors so a click-to-open (selectedEvent write) doesn't re-render the
   // whole day grid via the events subscription.
   const events = useEventStore(s => s.events);
@@ -197,10 +197,7 @@ const DayView = () => {
     if (isTemplateMode) {
       addDraftEvent(event);
       setFormOpen(false);
-      toast({
-        title: "Draft Event Added",
-        description: `"${event.title}" added to template`,
-      });
+      toast.success(`Draft event "${event.title}" added to template`);
       return;
     }
     try {
@@ -208,28 +205,48 @@ const DayView = () => {
 
       if (response.success) {
         setFormOpen(false);
-        toast({
-          title: "Event Added",
-          description: `${event.title} has been added to your calendar.`,
-        });
+        toast.success(`${event.title} has been added to your calendar.`);
       } else {
-        toast({
-          title: "Error",
-          description: response.error
-            ? String(response.error)
-            : "Failed to add event",
-          variant: "destructive",
-        });
+        toast.error(response.error ? String(response.error) : "Failed to add event");
       }
     } catch (error) {
       console.error("Error adding event:", error);
-      toast({
-        title: "Error",
-        description: "An unexpected error occurred",
-        variant: "destructive",
-      });
+      toast.error("An unexpected error occurred");
     }
   };
+
+  const isMobile = useIsMobile();
+  if (isMobile) {
+    return (
+      <>
+        <MobileDayView
+          currentDate={userSelectedDate.toDate()}
+          events={events}
+          onDateChange={(date) => {
+            setDate(dayjs(date));
+            setMonth(date.getMonth());
+          }}
+          onEventClick={openEventSummary}
+          onAddEvent={(date) => {
+            openEventForm(null, dayjs(date));
+          }}
+        />
+
+        <EventForm
+          open={formOpen}
+          onClose={() => {
+            setFormOpen(false);
+            setTodoData(null);
+          }}
+          initialTime={selectedTime}
+          todoData={todoData}
+          onSave={handleSaveEvent}
+        />
+
+        <EventDetails open={isEventSummaryOpen} onClose={closeEventSummary} />
+      </>
+    );
+  }
 
   return (
     <>

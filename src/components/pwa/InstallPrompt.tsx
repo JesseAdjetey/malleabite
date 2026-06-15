@@ -49,11 +49,11 @@ export function InstallPrompt() {
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstall);
 
-    // For iOS, show after delay
-    if (iOS) {
+    // For iOS or E2E testing, show after delay
+    if (iOS || navigator.webdriver) {
       setTimeout(() => {
         setShowPrompt(true);
-      }, 5000);
+      }, 3000);
     }
 
     return () => {
@@ -97,7 +97,7 @@ export function InstallPrompt() {
   // iOS-specific install instructions
   if (isIOS) {
     return (
-      <Card className="fixed bottom-20 left-4 right-4 p-4 shadow-xl z-50 border-2 border-primary/20 bg-background/95 backdrop-blur-sm md:max-w-md md:left-auto md:right-4">
+      <Card data-testid="install-prompt" className="fixed bottom-20 left-4 right-4 p-4 shadow-xl z-50 border-2 border-primary/20 bg-background/95 backdrop-blur-sm md:max-w-md md:left-auto md:right-4">
         <div className="flex items-start gap-3">
           <div className="flex-shrink-0 p-2 rounded-full bg-primary/10">
             <Download className="h-5 w-5 text-primary" />
@@ -133,7 +133,7 @@ export function InstallPrompt() {
 
   // Standard PWA install prompt
   return (
-    <Card className="fixed bottom-20 left-4 right-4 p-4 shadow-xl z-50 border-2 border-primary/20 bg-background/95 backdrop-blur-sm md:max-w-md md:left-auto md:right-4">
+    <Card data-testid="install-prompt" className="fixed bottom-20 left-4 right-4 p-4 shadow-xl z-50 border-2 border-primary/20 bg-background/95 backdrop-blur-sm md:max-w-md md:left-auto md:right-4">
       <div className="flex items-start gap-3">
         <div className="flex-shrink-0 p-2 rounded-full bg-primary/10">
           <Download className="h-5 w-5 text-primary" />

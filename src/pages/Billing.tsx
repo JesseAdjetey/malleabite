@@ -90,21 +90,25 @@ export default function Billing() {
           }
         }
       } catch (funcError) {
-        console.warn('Firebase function failed, using mock checkout:', funcError);
+        if (import.meta.env.PROD) {
+          throw new Error('Unable to contact payment server. Please try again later.');
+        }
       }
 
-      // Fallback: Mock checkout for testing
-      // This simulates a successful subscription for development
-      toast({
-        title: 'Test Mode Active',
-        description: 'Firebase Functions need STRIPE_SECRET_KEY configured. Simulating successful checkout...',
-      });
-      
-      // Simulate checkout delay
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      // Navigate to success page
-      navigate('/billing?success=true');
+      if (import.meta.env.DEV) {
+        // Fallback: Mock checkout for testing
+        // This simulates a successful subscription for development
+        toast({
+          title: 'Test Mode Active',
+          description: 'Firebase Functions need STRIPE_SECRET_KEY configured. Simulating successful checkout...',
+        });
+        
+        // Simulate checkout delay
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        // Navigate to success page
+        navigate('/billing?success=true');
+      }
       
     } catch (error: any) {
       console.error('Checkout error:', error);

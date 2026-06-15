@@ -66,8 +66,7 @@ export function useUsageLimits() {
   }, [subscription]);
 
   const planLimits = getPlanLimits();
-  // Force unlimited for now as requested by user
-  const isUnlimited = true;
+  const isUnlimited = subscription?.isPro || subscription?.isTeams || false;
 
   // Listen to usage document
   useEffect(() => {
@@ -126,12 +125,12 @@ export function useUsageLimits() {
   const moduleLimit = planLimits.modulesActive as number;
 
   const limits: UsageLimits = {
-    // Check if actions are allowed - forced to true
-    canCreateEvent: true,
-    canUseAI: true,
-    canAddModule: true,
-    canUseRecurring: true,
-    canUseAdvancedAnalytics: true,
+    // Check if actions are allowed
+    canCreateEvent: isUnlimited || eventLimit === -1 || (usage?.eventsThisMonth || 0) < eventLimit,
+    canUseAI: isUnlimited || aiLimit === -1 || (usage?.aiRequestsThisMonth || 0) < aiLimit,
+    canAddModule: isUnlimited || moduleLimit === -1 || (usage?.activeModules || 0) < moduleLimit,
+    canUseRecurring: isUnlimited,
+    canUseAdvancedAnalytics: isUnlimited,
 
     // Usage stats
     eventsUsed: usage?.eventsThisMonth || 0,
@@ -271,7 +270,8 @@ export function useUsageLimits() {
     upgradePromptFeature,
     hideUpgradePrompt,
     triggerUpgradePrompt: (feature: typeof upgradePromptFeature) => {
-      // Disabled
+      setUpgradePromptFeature(feature);
+      setShowUpgradePrompt(true);
     },
   };
 }

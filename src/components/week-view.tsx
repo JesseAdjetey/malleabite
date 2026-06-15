@@ -191,9 +191,10 @@ const WeekView = () => {
   const handleRecurringEventDrop = useCallback((result: RecurringDropResult) => {
     if (!result.isRecurring) return;
 
-    // Find the parent event to show in dialog
+    // Find the parent event or any occurrence to show in dialog
     const parentEvent = events.find(e =>
       e.id === result.parentId ||
+      e.recurrenceParentId === result.parentId ||
       e.id.startsWith(result.parentId || '')
     );
 
@@ -218,9 +219,9 @@ const WeekView = () => {
       if (scope === 'single') {
         if (parentId?.startsWith('synced_')) {
           // Synced Google event: update the original occurrence directly via the bridge
-          const originalEvent = events.find(e => e.id === parentId);
+          const originalEvent = events.find(e => e.id === `${parentId}_${originalDate}` || e.id === parentId);
           if (originalEvent) {
-            await updateEvent({ ...originalEvent, startsAt: newEvent.startsAt, endsAt: newEvent.endsAt, date: newEvent.date });
+            await updateEvent({ ...originalEvent, startsAt: newEvent.startsAt, endsAt: newEvent.endsAt, date: newEvent.date }, 'single');
           }
         } else {
           // Move only this occurrence - create new event and add exception to parent
@@ -232,7 +233,19 @@ const WeekView = () => {
         toast.success("This occurrence has been moved");
       } else if (scope === 'all') {
         // Move all occurrences - update the parent event's time
-        const parentEvent = events.find(e => e.id === parentId);
+        let parentEvent = events.find(e => e.id === parentId);
+        if (!parentEvent && parentId?.startsWith('synced_')) {
+          const instanceEvent = events.find(e => e.id === `${parentId}_${originalDate}`);
+          if (instanceEvent) {
+            const lastUnderscore = instanceEvent.googleEventId ? instanceEvent.googleEventId.lastIndexOf('_') : -1;
+            const masterGoogleId = lastUnderscore > 0 ? instanceEvent.googleEventId!.slice(0, lastUnderscore) : instanceEvent.googleEventId;
+            parentEvent = {
+              ...instanceEvent,
+              id: parentId,
+              googleEventId: masterGoogleId,
+            };
+          }
+        }
         if (parentEvent) {
           const updatedParent = {
             ...parentEvent,
@@ -240,27 +253,44 @@ const WeekView = () => {
             endsAt: newEvent.endsAt,
             date: newEvent.date,
           };
-          await updateEvent(updatedParent);
+          await updateEvent(updatedParent, 'all');
           toast.success("All occurrences have been updated");
         }
       } else if (scope === 'thisAndFuture') {
-        // Move this and future - add exception to parent and create new recurring event
-        if (parentId && originalDate && addRecurrenceException) {
-          await addRecurrenceException(parentId, originalDate);
-        }
-        // Create a new recurring event from this date forward
-        const parentEvent = events.find(e => e.id === parentId);
-        if (parentEvent) {
-          const newRecurring: CalendarEventType = {
-            ...newEvent,
-            isRecurring: true,
-            recurrenceRule: parentEvent.recurrenceRule,
-          };
-          await addEvent(newRecurring);
-          toast.success("This and future occurrences have been moved");
+        if (parentId?.startsWith('synced_')) {
+          const instanceEvent = events.find(e => e.id === `${parentId}_${originalDate}`);
+          if (instanceEvent) {
+            const lastUnderscore = instanceEvent.googleEventId ? instanceEvent.googleEventId.lastIndexOf('_') : -1;
+            const masterGoogleId = lastUnderscore > 0 ? instanceEvent.googleEventId!.slice(0, lastUnderscore) : instanceEvent.googleEventId;
+            const updatedEvent = {
+              ...instanceEvent,
+              googleEventId: masterGoogleId,
+              startsAt: newEvent.startsAt,
+              endsAt: newEvent.endsAt,
+              date: newEvent.date,
+            };
+            await updateEvent(updatedEvent, 'thisAndFuture');
+            toast.success("This and future occurrences have been moved");
+          }
         } else {
-          await addEvent(newEvent);
-          toast.success("Event moved");
+          // Move this and future - add exception to parent and create new recurring event
+          if (parentId && originalDate && addRecurrenceException) {
+            await addRecurrenceException(parentId, originalDate);
+          }
+          // Create a new recurring event from this date forward
+          const parentEvent = events.find(e => e.id === parentId);
+          if (parentEvent) {
+            const newRecurring: CalendarEventType = {
+              ...newEvent,
+              isRecurring: true,
+              recurrenceRule: parentEvent.recurrenceRule,
+            };
+            await addEvent(newRecurring);
+            toast.success("This and future occurrences have been moved");
+          } else {
+            await addEvent(newEvent);
+            toast.success("Event moved");
+          }
         }
       }
     } catch (error) {

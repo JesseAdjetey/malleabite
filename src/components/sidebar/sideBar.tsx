@@ -14,6 +14,7 @@ import ModuleRenderer from './ModuleRenderer';
 import { Plus, PanelLeft, Maximize2, CalendarDays, Minimize2, Trash2, ArrowRight, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SidebarBoundsProvider } from '@/contexts/SidebarBoundsContext';
+import { useUsageLimits } from '@/hooks/use-usage-limits';
 
 type SidebarLayoutMode = 'normal' | 'hidden' | 'fullscreen';
 
@@ -43,6 +44,8 @@ const SideBar: React.FC<SideBarProps> = ({ layoutMode = 'normal', onSetLayoutMod
     moveModuleById,
     loading
   } = useSidebarPages();
+
+  const { limits, updateModuleCount, triggerUpgradePrompt } = useUsageLimits();
 
   // ── Bulk module selection ──────────────────────────────────────────────────
   const [isModuleSelectMode, setIsModuleSelectMode] = useState(false);
@@ -229,8 +232,20 @@ const SideBar: React.FC<SideBarProps> = ({ layoutMode = 'normal', onSetLayoutMod
 
   // ── Module / page handlers ────────────────────────────────────────────────
 
+  // Sync total active modules count with Firestore usage limits tracking
+  useEffect(() => {
+    if (!loading && pages) {
+      const totalModules = pages.reduce((acc, p) => acc + (p.modules?.length || 0), 0);
+      updateModuleCount(totalModules);
+    }
+  }, [pages, loading, updateModuleCount]);
+
   const handleAddModule = (moduleType: ModuleType) => {
     if (!activePageId) return;
+    if (!limits.canAddModule) {
+      triggerUpgradePrompt('modules');
+      return;
+    }
     let defaultTitle = '';
     switch (moduleType) {
       case 'todo': defaultTitle = 'To-Do List'; break;

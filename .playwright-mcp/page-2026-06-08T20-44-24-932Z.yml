@@ -1,0 +1,1139 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e28]:
+      - generic [ref=e385]:
+        - generic [ref=e388]:
+          - button [disabled] [ref=e389]:
+            - img [ref=e390]
+          - heading "Page One" [level=1] [ref=e393] [cursor=pointer]
+          - button [ref=e394] [cursor=pointer]:
+            - img [ref=e395]
+          - button [ref=e397] [cursor=pointer]:
+            - img [ref=e398]
+          - button "Delete page" [ref=e400] [cursor=pointer]:
+            - img [ref=e401]
+          - button "Share page" [ref=e404] [cursor=pointer]:
+            - img [ref=e405]
+        - generic [ref=e412]:
+          - button "Add" [ref=e414] [cursor=pointer]:
+            - img [ref=e415]
+            - generic [ref=e416]: Add
+          - generic [ref=e417]:
+            - button "Select" [ref=e419] [cursor=pointer]:
+              - img [ref=e420]
+              - text: Select
+            - generic [ref=e423]:
+              - generic [ref=e427] [cursor=pointer]:
+                - generic [ref=e428]:
+                  - generic "Click to rename" [ref=e430]: Alarms
+                  - generic [ref=e431]:
+                    - button "Resize module" [ref=e433]:
+                      - img [ref=e434]
+                    - button "Module options" [ref=e438]:
+                      - img [ref=e439]
+                - generic [ref=e444]:
+                  - generic [ref=e445]:
+                    - textbox "Add reminder… (press Enter)" [ref=e446]
+                    - button "Add with options" [ref=e447]:
+                      - img [ref=e448]
+                  - generic [ref=e450]:
+                    - img [ref=e451]
+                    - paragraph [ref=e454]: No reminders
+                    - paragraph [ref=e455]: Type above or tap + to add one
+              - generic [ref=e459] [cursor=pointer]:
+                - generic [ref=e460]:
+                  - generic "Click to rename" [ref=e462]: To-Do List
+                  - generic [ref=e463]:
+                    - button "Resize module" [ref=e465]:
+                      - img [ref=e466]
+                    - button "Module options" [ref=e470]:
+                      - img [ref=e471]
+                - generic [ref=e476]:
+                  - button "Select" [ref=e478]:
+                    - img [ref=e479]
+                    - text: Select
+                  - generic [ref=e484]:
+                    - img [ref=e487]
+                    - generic [ref=e491]: School Work
+                    - button "Pin to top" [ref=e492]:
+                      - img [ref=e493]
+                    - button "Edit" [ref=e495]:
+                      - img [ref=e496]
+                    - button [ref=e499]:
+                      - img [ref=e500]
+                  - generic [ref=e504]:
+                    - button "Add emoji" [ref=e506]:
+                      - img [ref=e507]
+                    - textbox "Add a task..." [ref=e510]
+                    - button "Add description" [ref=e511]:
+                      - img [ref=e512]
+                    - button "Set deadline" [ref=e513]:
+                      - img [ref=e514]
+                    - button "Add" [ref=e516]
+              - generic [ref=e520] [cursor=pointer]:
+                - generic [ref=e521]:
+                  - generic "Click to rename" [ref=e523]: Eisenhower Matrix
+                  - generic [ref=e524]:
+                    - button "Resize module" [ref=e526]:
+                      - img [ref=e527]
+                    - button "Module options" [ref=e531]:
+                      - img [ref=e532]
+                - generic [ref=e537]:
+                  - generic [ref=e538]:
+                    - generic [ref=e539]: Urgent & Important
+                    - generic [ref=e540]: Click to add items
+                  - generic [ref=e541]:
+                    - generic [ref=e542]: Not Urgent & Important
+                    - generic [ref=e543]: Click to add items
+                  - generic [ref=e544]:
+                    - generic [ref=e545]: Urgent & Not Important
+                    - generic [ref=e546]: Click to add items
+                  - generic [ref=e547]:
+                    - generic [ref=e548]: Not Urgent & Not Important
+                    - generic [ref=e549]: Click to add items
+              - generic [ref=e553] [cursor=pointer]:
+                - generic [ref=e554]:
+                  - generic "Click to rename" [ref=e556]: My Tasks
+                  - generic [ref=e557]:
+                    - button "Resize module" [ref=e559]:
+                      - img [ref=e560]
+                    - button "Module options" [ref=e564]:
+                      - img [ref=e565]
+                - generic [ref=e570]:
+                  - button "Select" [ref=e572]:
+                    - img [ref=e573]
+                    - text: Select
+                  - generic [ref=e576]:
+                    - generic [ref=e578]:
+                      - img [ref=e581]
+                      - generic [ref=e585]: Get a cake for my cousin
+                      - button "Pin to top" [ref=e586]:
+                        - img [ref=e587]
+                      - button "Edit" [ref=e589]:
+                        - img [ref=e590]
+                      - button [ref=e593]:
+                        - img [ref=e594]
+                    - generic [ref=e598]:
+                      - img [ref=e601]
+                      - generic [ref=e605]: I Will Trust by Fred Hammond
+                      - button "Pin to top" [ref=e606]:
+                        - img [ref=e607]
+                      - button "Edit" [ref=e609]:
+                        - img [ref=e610]
+                      - button [ref=e613]:
+                        - img [ref=e614]
+                    - generic [ref=e618]:
+                      - img [ref=e621]
+                      - generic [ref=e625]: Way Maker by Sinach
+                      - button "Pin to top" [ref=e626]:
+                        - img [ref=e627]
+                      - button "Edit" [ref=e629]:
+                        - img [ref=e630]
+                      - button [ref=e633]:
+                        - img [ref=e634]
+                    - generic [ref=e638]:
+                      - img [ref=e641]
+                      - generic [ref=e645]: You Are Good by Israel Houghton
+                      - button "Pin to top" [ref=e646]:
+                        - img [ref=e647]
+                      - button "Edit" [ref=e649]:
+                        - img [ref=e650]
+                      - button [ref=e653]:
+                        - img [ref=e654]
+                    - generic [ref=e658]:
+                      - img [ref=e661]
+                      - generic [ref=e665]: Take Me to the King by Tamela Mann
+                      - button "Pin to top" [ref=e666]:
+                        - img [ref=e667]
+                      - button "Edit" [ref=e669]:
+                        - img [ref=e670]
+                      - button [ref=e673]:
+                        - img [ref=e674]
+                    - generic [ref=e678]:
+                      - img [ref=e681]
+                      - generic [ref=e685]: shopping groceries tomorrow
+                      - button "Pin to top" [ref=e686]:
+                        - img [ref=e687]
+                      - button "Edit" [ref=e689]:
+                        - img [ref=e690]
+                      - button [ref=e693]:
+                        - img [ref=e694]
+                    - generic [ref=e698]:
+                      - img [ref=e701]
+                      - generic [ref=e705]: Bible Study
+                      - button "Pin to top" [ref=e706]:
+                        - img [ref=e707]
+                      - button "Edit" [ref=e709]:
+                        - img [ref=e710]
+                      - button [ref=e713]:
+                        - img [ref=e714]
+                  - generic [ref=e718]:
+                    - button "Add emoji" [ref=e720]:
+                      - img [ref=e721]
+                    - textbox "Add a task..." [ref=e724]
+                    - button "Add description" [ref=e725]:
+                      - img [ref=e726]
+                    - button "Set deadline" [ref=e727]:
+                      - img [ref=e728]
+                    - button "Add" [ref=e730]
+              - generic [ref=e734] [cursor=pointer]:
+                - generic [ref=e735]:
+                  - generic "Click to rename" [ref=e737]: Booking
+                  - generic [ref=e738]:
+                    - button "Resize module" [ref=e740]:
+                      - img [ref=e741]
+                    - button "Module options" [ref=e745]:
+                      - img [ref=e746]
+                - generic [ref=e751]:
+                  - button "YC talks 30min · Thu 26 Mar, 11:00am" [ref=e1783]:
+                    - img [ref=e1784]
+                    - generic [ref=e1789]:
+                      - paragraph [ref=e1790]: YC talks
+                      - generic [ref=e1791]:
+                        - img [ref=e1792]
+                        - text: 30min
+                        - generic [ref=e1795]: · Thu 26 Mar, 11:00am
+                    - img [ref=e1796]
+                  - generic [ref=e1798]:
+                    - button "Page" [ref=e1799]:
+                      - img
+                      - text: Page
+                    - button "Group meet" [ref=e1800]:
+                      - img
+                      - text: Group meet
+              - generic [ref=e758] [cursor=pointer]:
+                - generic [ref=e759]:
+                  - generic "Click to rename" [ref=e761]: Pomodoro
+                  - generic [ref=e762]:
+                    - button "Resize module" [ref=e764]:
+                      - img [ref=e765]
+                    - button "Module options" [ref=e769]:
+                      - img [ref=e770]
+                - generic [ref=e775]:
+                  - generic [ref=e776]:
+                    - img [ref=e777]
+                    - generic [ref=e780]:
+                      - generic [ref=e781]: 25:00
+                      - generic [ref=e782]: Focus
+                  - generic [ref=e783]:
+                    - button "Start" [ref=e784]:
+                      - img
+                      - text: Start
+                    - button "Reset" [ref=e785]:
+                      - img
+                      - text: Reset
+                    - button [ref=e786]:
+                      - img
+                  - generic [ref=e787]: "Cycles: 0"
+                  - generic [ref=e789]:
+                    - generic [ref=e790]: Focus Target
+                    - generic [ref=e791]: 0/180 min
+              - generic [ref=e796] [cursor=pointer]:
+                - generic [ref=e797]:
+                  - generic:
+                    - generic "Click to rename"
+                  - generic [ref=e798]:
+                    - button "Resize module" [ref=e800]:
+                      - img [ref=e801]
+                    - button "Module options" [ref=e805]:
+                      - img [ref=e806]
+                - generic [ref=e812]:
+                  - img [ref=e1801]
+                  - paragraph [ref=e1803]: No bookings yet
+                  - generic [ref=e1804]:
+                    - button "Booking page" [ref=e1805]:
+                      - img
+                      - text: Booking page
+                    - button "Group meet" [ref=e1806]:
+                      - img
+                      - text: Group meet
+              - generic [ref=e818] [cursor=pointer]:
+                - generic [ref=e819]:
+                  - generic:
+                    - generic "Click to rename"
+                  - generic [ref=e820]:
+                    - button "Resize module" [ref=e822]:
+                      - img [ref=e823]
+                    - button "Module options" [ref=e827]:
+                      - img [ref=e828]
+                - generic [ref=e833]:
+                  - generic [ref=e1807]:
+                    - tab "Assignments" [selected] [ref=e1808]:
+                      - img [ref=e1809]
+                      - text: Assignments
+                    - tab "Grades" [ref=e1811]:
+                      - img [ref=e1812]
+                      - text: Grades
+                    - tab "Announcements" [ref=e1815]:
+                      - img [ref=e1816]
+                      - text: Announcements
+                    - tab "Calendar" [ref=e1819]:
+                      - img [ref=e1820]
+                      - text: Calendar
+                  - generic [ref=e1822]:
+                    - img [ref=e1823]
+                    - generic [ref=e1825]: "Sync failed: Canvas API error 401: {\"errors\":[{\"message\":\"Expired access token.\",\"expired_at\":\"2026-05-31T23:30:00Z\"}]}"
+                    - button "Retry" [ref=e1826]
+                  - generic [ref=e1827]:
+                    - img [ref=e1828]
+                    - paragraph [ref=e1831]: All caught up!
+                    - paragraph [ref=e1832]: No upcoming or overdue assignments
+                    - paragraph [ref=e1833]: Synced 9m ago
+                    - button "Disconnect Canvas" [ref=e1835]:
+                      - img [ref=e1836]
+                      - text: Disconnect Canvas
+        - generic [ref=e839]:
+          - generic [ref=e840]:
+            - button "Page One" [ref=e841] [cursor=pointer]
+            - button "New Page" [ref=e842] [cursor=pointer]
+            - button "Main" [ref=e843] [cursor=pointer]
+            - button "Create new page" [ref=e844] [cursor=pointer]:
+              - img [ref=e845]
+          - generic [ref=e846]:
+            - button "Normal" [ref=e847] [cursor=pointer]:
+              - img [ref=e848]
+            - button "Sidebar Full" [ref=e850] [cursor=pointer]:
+              - img [ref=e851]
+            - button "Full Calendar" [ref=e856] [cursor=pointer]:
+              - img [ref=e857]
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - generic [ref=e35]: Beta
+          - generic [ref=e36]:
+            - button "Today | 8" [ref=e2001] [cursor=pointer]:
+              - generic [ref=e38]: Today
+              - generic [ref=e39]: "|"
+              - generic [ref=e40]: "8"
+            - generic [ref=e41]:
+              - button [ref=e42] [cursor=pointer]:
+                - img [ref=e43]
+              - generic [ref=e45]:
+                - generic [ref=e46]: Jun, 2026
+                - generic [ref=e47]: 7-13
+              - button [ref=e48] [cursor=pointer]:
+                - img [ref=e49]
+            - button "A anagbahedem" [ref=e2002] [cursor=pointer]:
+              - generic [ref=e52]: A
+              - generic [ref=e53]: anagbahedem
+              - img [ref=e54]
+              - img [ref=e57]
+            - generic [ref=e59]:
+              - button [ref=e60] [cursor=pointer]:
+                - img
+              - generic [ref=e61]:
+                - button [disabled]:
+                  - img
+                - button [disabled]:
+                  - img
+              - 'button "Theme: System" [ref=e2003] [cursor=pointer]':
+                - img [ref=e63]
+              - 'button "Sounds: On" [ref=e2004] [cursor=pointer]':
+                - img [ref=e66]
+              - button [ref=e70] [cursor=pointer]:
+                - img
+              - button "Keyboard shortcuts (?)" [ref=e2005] [cursor=pointer]:
+                - img [ref=e72]
+              - link "Settings" [ref=e2006] [cursor=pointer]:
+                - /url: /settings
+                - img
+                - generic [ref=e75]: Settings
+        - generic [ref=e77]:
+          - generic [ref=e79]:
+            - button "Week" [ref=e81] [cursor=pointer]:
+              - text: Week
+              - img [ref=e82]
+            - generic [ref=e84]:
+              - generic "Drag to adjust start · Double-click to reset" [ref=e85]
+              - generic [ref=e89]: "07"
+              - generic [ref=e90]: Sun
+            - generic [ref=e91]:
+              - generic [ref=e92]: "08"
+              - generic [ref=e93]: Mon
+            - generic [ref=e94]:
+              - generic [ref=e95]: "09"
+              - generic [ref=e96]: Tue
+            - generic [ref=e97]:
+              - generic [ref=e98]: "10"
+              - generic [ref=e99]: Wed
+            - generic [ref=e100]:
+              - generic [ref=e101]: "11"
+              - generic [ref=e102]: Thu
+            - generic [ref=e103]:
+              - generic [ref=e104]: "12"
+              - generic [ref=e105]: Fri
+            - generic [ref=e106]:
+              - generic [ref=e107]: "13"
+              - generic [ref=e108]: Sat
+              - generic "Drag to adjust end · Double-click to reset" [ref=e109]
+          - generic [ref=e117]: All day
+          - generic [ref=e128]:
+            - generic [ref=e129]:
+              - generic [ref=e131]: Sun 7
+              - generic [ref=e132]: Mon 8
+              - generic [ref=e133]: Tue 9
+              - generic [ref=e134]: Wed 10
+              - generic [ref=e135]: Thu 11
+              - generic [ref=e136]: Fri 12
+              - generic [ref=e137]: Sat 13
+            - generic [ref=e138]:
+              - generic [ref=e139]:
+                - generic [ref=e141]: 12 AM
+                - generic [ref=e143]: 1 AM
+                - generic [ref=e145]: 2 AM
+                - generic [ref=e147]: 3 AM
+                - generic [ref=e149]: 4 AM
+                - generic [ref=e151]: 5 AM
+                - generic [ref=e153]: 6 AM
+                - generic [ref=e155]: 7 AM
+                - generic [ref=e157]: 8 AM
+                - generic [ref=e159]: 9 AM
+                - generic [ref=e161]: 10 AM
+                - generic [ref=e163]: 11 AM
+                - generic [ref=e165]: 12 PM
+                - generic [ref=e167]: 1 PM
+                - generic [ref=e169]: 2 PM
+                - generic [ref=e171]: 3 PM
+                - generic [ref=e173]: 4 PM
+                - generic [ref=e175]: 5 PM
+                - generic [ref=e177]: 6 PM
+                - generic [ref=e179]: 7 PM
+                - generic [ref=e181]: 8 PM
+                - generic [ref=e183]: 9 PM
+                - generic [ref=e185]: 10 PM
+                - generic [ref=e187]: 11 PM
+              - generic [ref=e188]:
+                - generic [ref=e861] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e864]: Wake Up
+                - generic [ref=e869] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e872]: Bible Study & Prayer
+                - generic [ref=e875] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e878]: Bath & Brush Teeth
+                - generic [ref=e881] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e884]: Breakfast
+                - generic [ref=e887] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e890]: Workout Session
+                - generic [ref=e893] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e896]: Cool Down & Freshen Up
+                - generic [ref=e901] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e902]:
+                    - generic [ref=e904]: Study — Course 1
+                    - generic [ref=e905]: 09:30 - 11:00 |
+                - generic [ref=e908] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e911]: Break (Walk / Stretch)
+                - generic [ref=e916] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e919]: Study — Course 1 or Course 2
+                - generic [ref=e922] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e925]: Lunch & Rest
+                - generic [ref=e928] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e931]: Light Review (Notes / Questions)
+                - generic [ref=e934] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e937]: Free Time / Projects / Errands
+                - generic [ref=e940] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e943]: Skills Work / Hobbies
+                - generic [ref=e946] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e949]: Dinner & Family Time
+                - generic [ref=e952] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e955]: Reading (Books)
+                - generic [ref=e958] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e961]: Wind Down — No Screens
+                - generic [ref=e964] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e967]: Sleep
+                - generic [ref=e970] [cursor=pointer]:
+                  - generic:
+                    - generic:
+                      - img
+                    - button:
+                      - img
+                  - generic [ref=e971]:
+                    - generic [ref=e973]: Prayer
+                    - generic [ref=e974]:
+                      - img [ref=e975]
+                      - img [ref=e978]
+                      - img [ref=e982]
+                    - img [ref=e986]
+              - generic [ref=e214]:
+                - generic [ref=e991] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e994]: Wake Up
+                - generic [ref=e999] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1002]: Bible Study & Prayer
+                - generic [ref=e1005] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1006]:
+                    - generic [ref=e1008]: Bath & Brush My Teeth
+                    - generic [ref=e1009]: 07:45 - 08:15 |
+                - generic [ref=e1012] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1015]: Breakfast
+                - generic [ref=e1018] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1021]: Workout Session
+                - generic [ref=e1024] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1027]: Cool Down & Freshen Up
+                - generic [ref=e1032] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1033]:
+                    - generic [ref=e1035]: Study — Course 1
+                    - generic [ref=e1036]: 09:30 - 11:00 |
+                - generic [ref=e1039] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1042]: Break (Walk / Stretch)
+                - generic [ref=e1047] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1050]: Study — Course 1 or Course 2
+                - generic [ref=e1053] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1056]: Lunch & Rest
+                - generic [ref=e1059] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1062]: Light Review (Notes / Questions)
+                - generic [ref=e1065] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1068]: Free Time / Projects / Errands
+                - generic [ref=e1071] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1074]: Skills Work / Hobbies
+                - generic [ref=e1077] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1080]: Dinner & Family Time
+                - generic [ref=e1083] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1086]: Reading (Books)
+                - generic [ref=e1089] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1092]: Wind Down — No Screens
+                - generic [ref=e1095] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1098]: Sleep
+                - generic [ref=e1101] [cursor=pointer]:
+                  - generic:
+                    - generic:
+                      - img
+                    - button:
+                      - img
+                  - generic [ref=e1102]:
+                    - generic [ref=e1104]: Prayer
+                    - generic [ref=e1105]:
+                      - img [ref=e1106]
+                      - img [ref=e1109]
+                      - img [ref=e1113]
+                    - img [ref=e1117]
+              - generic [ref=e242]:
+                - generic [ref=e1122] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1128]:
+                    - generic [ref=e1130]: hiiiii EDITED
+                    - generic [ref=e1131]: 03:00 - 04:00 |
+                - generic [ref=e1134] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1137]: Wake Up
+                - generic [ref=e1142] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1145]: Bible Study & Prayer
+                - generic [ref=e1148] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1151]: Bath & Brush Teeth
+                - generic [ref=e1154] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1157]: Breakfast
+                - generic [ref=e1160] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1163]: Workout Session
+                - generic [ref=e1166] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1169]: Cool Down & Freshen Up
+                - generic [ref=e1174] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1175]:
+                    - generic [ref=e1177]: Study — Course 1
+                    - generic [ref=e1178]: 09:30 - 11:00 |
+                - generic [ref=e1181] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1184]: Break (Walk / Stretch)
+                - generic [ref=e1189] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1192]: Study — Course 1 or Course 2
+                - generic [ref=e1195] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1198]: Lunch & Rest
+                - generic [ref=e1201] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1204]: Light Review (Notes / Questions)
+                - generic [ref=e1207] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1210]: Free Time / Projects / Errands
+                - generic [ref=e1213] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1216]: Skills Work / Hobbies
+                - generic [ref=e1219] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1222]: Dinner & Family Time
+                - generic [ref=e1225] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1228]: Reading (Books)
+                - generic [ref=e1231] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1234]: Wind Down — No Screens
+                - generic [ref=e1237] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1240]: Sleep
+                - generic [ref=e1243] [cursor=pointer]:
+                  - generic:
+                    - generic:
+                      - img
+                    - button:
+                      - img
+                  - generic [ref=e1244]:
+                    - generic [ref=e1246]: Prayer
+                    - generic [ref=e1247]:
+                      - img [ref=e1248]
+                      - img [ref=e1251]
+                      - img [ref=e1255]
+                    - img [ref=e1259]
+              - generic [ref=e268]:
+                - generic [ref=e1264] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1267]: Wake Up
+                - generic [ref=e1272] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1275]: Bible Study & Prayer
+                - generic [ref=e1278] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1281]: Bath & Brush Teeth
+                - generic [ref=e1284] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1287]: Breakfast
+                - generic [ref=e1290] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1293]: Workout Session
+                - generic [ref=e1296] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1299]: Cool Down & Freshen Up
+                - generic [ref=e1304] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1307]: Study — Course 1
+                - generic [ref=e1310] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1313]: Break (Walk / Stretch)
+                - generic [ref=e1318] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1321]: Study — Course 1 or Course 2
+                - generic [ref=e1324] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1327]: Lunch & Rest
+                - generic [ref=e1330] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1333]: Light Review (Notes / Questions)
+                - generic [ref=e1336] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1339]: Free Time / Projects / Errands
+                - generic [ref=e1342] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1345]: Skills Work / Hobbies
+                - generic [ref=e1348] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1351]: Dinner & Family Time
+                - generic [ref=e1354] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1357]: Reading (Books)
+                - generic [ref=e1360] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1363]: Wind Down — No Screens
+                - generic [ref=e1366] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1369]: Sleep
+                - generic [ref=e1372] [cursor=pointer]:
+                  - generic:
+                    - generic:
+                      - img
+                    - button:
+                      - img
+                  - generic [ref=e1373]:
+                    - generic [ref=e1375]: Prayer
+                    - generic [ref=e1376]:
+                      - img [ref=e1377]
+                      - img [ref=e1380]
+                      - img [ref=e1384]
+                    - img [ref=e1388]
+              - generic [ref=e294]:
+                - generic [ref=e1393] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1396]: Wake Up
+                - generic [ref=e1401] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1404]: Bible Study & Prayer
+                - generic [ref=e1407] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1410]: Bath & Brush Teeth
+                - generic [ref=e1413] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1416]: Breakfast
+                - generic [ref=e1419] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1422]: Workout Session
+                - generic [ref=e1425] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1428]: Cool Down & Freshen Up
+                - generic [ref=e1433] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1436]: Study — Course 1
+                - generic [ref=e1439] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1442]: Break (Walk / Stretch)
+                - generic [ref=e1447] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1450]: Study — Course 1 or Course 2
+                - generic [ref=e1453] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1456]: Lunch & Rest
+                - generic [ref=e1459] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1462]: Light Review (Notes / Questions)
+                - generic [ref=e1465] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1468]: Free Time / Projects / Errands
+                - generic [ref=e1471] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1474]: Skills Work / Hobbies
+                - generic [ref=e1477] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1480]: Dinner & Family Time
+                - generic [ref=e1483] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1486]: Reading (Books)
+                - generic [ref=e1489] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1492]: Wind Down — No Screens
+                - generic [ref=e1495] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1498]: Sleep
+                - generic [ref=e1501] [cursor=pointer]:
+                  - generic:
+                    - generic:
+                      - img
+                    - button:
+                      - img
+                  - generic [ref=e1502]:
+                    - generic [ref=e1504]: Prayer
+                    - generic [ref=e1505]:
+                      - img [ref=e1506]
+                      - img [ref=e1509]
+                      - img [ref=e1513]
+                    - img [ref=e1517]
+              - generic [ref=e320]:
+                - generic [ref=e1522] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1525]: Wake Up
+                - generic [ref=e1530] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1533]: Bible Study & Prayer
+                - generic [ref=e1536] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1539]: Bath & Brush Teeth
+                - generic [ref=e1542] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1545]: Breakfast
+                - generic [ref=e1548] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1551]: Workout Session
+                - generic [ref=e1554] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1557]: Cool Down & Freshen Up
+                - generic [ref=e1562] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1565]: Study — Course 1
+                - generic [ref=e1568] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1571]: Break (Walk / Stretch)
+                - generic [ref=e1576] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1579]: Study — Course 1 or Course 2
+                - generic [ref=e1582] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1585]: Lunch & Rest
+                - generic [ref=e1588] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1591]: Light Review (Notes / Questions)
+                - generic [ref=e1594] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1597]: Free Time / Projects / Errands
+                - generic [ref=e1600] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1603]: Skills Work / Hobbies
+                - generic [ref=e1606] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1609]: Dinner & Family Time
+                - generic [ref=e1612] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1615]: Reading (Books)
+                - generic [ref=e1618] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1621]: Wind Down — No Screens
+                - generic [ref=e1624] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1627]: Sleep
+                - generic [ref=e1630] [cursor=pointer]:
+                  - generic:
+                    - generic:
+                      - img
+                    - button:
+                      - img
+                  - generic [ref=e1631]:
+                    - generic [ref=e1633]: Prayer
+                    - generic [ref=e1634]:
+                      - img [ref=e1635]
+                      - img [ref=e1638]
+                      - img [ref=e1642]
+                    - img [ref=e1646]
+              - generic [ref=e346]:
+                - generic [ref=e1651] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1654]: Wake Up
+                - generic [ref=e1659] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1662]: Bible Study & Prayer
+                - generic [ref=e1665] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1668]: Bath & Brush Teeth
+                - generic [ref=e1671] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1674]: Breakfast
+                - generic [ref=e1677] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1680]: Workout Session
+                - generic [ref=e1683] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1686]: Cool Down & Freshen Up
+                - generic [ref=e1691] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1694]: Study — Course 1
+                - generic [ref=e1697] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1700]: Break (Walk / Stretch)
+                - generic [ref=e1705] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1708]: Study — Course 1 or Course 2
+                - generic [ref=e1711] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1714]: Lunch & Rest
+                - generic [ref=e1717] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1720]: Light Review (Notes / Questions)
+                - generic [ref=e1723] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1726]: Free Time / Projects / Errands
+                - generic [ref=e1729] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1732]: Skills Work / Hobbies
+                - generic [ref=e1735] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1738]: Dinner & Family Time
+                - generic [ref=e1741] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1744]: Reading (Books)
+                - generic [ref=e1747] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1750]: Wind Down — No Screens
+                - generic [ref=e1753] [cursor=pointer]:
+                  - generic:
+                    - button:
+                      - img
+                  - generic [ref=e1756]: Sleep
+                - generic [ref=e1759] [cursor=pointer]:
+                  - generic:
+                    - generic:
+                      - img
+                    - button:
+                      - img
+                  - generic [ref=e1760]:
+                    - generic [ref=e1762]: Prayer
+                    - generic [ref=e1763]:
+                      - img [ref=e1764]
+                      - img [ref=e1767]
+                      - img [ref=e1771]
+                    - img [ref=e1775]
+          - button "Add event" [ref=e374] [cursor=pointer]:
+            - img
+        - generic [ref=e375]:
+          - img [ref=e376]
+          - generic [ref=e2007]:
+            - generic [ref=e2008]: Press
+            - generic [ref=e2009]: B
+            - generic [ref=e2010]: — Toggle bulk select mode
+    - button [ref=e382]
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - generic [ref=e9]:
+          - generic [ref=e10]:
+            - paragraph [ref=e11]: vent to us.
+            - paragraph [ref=e12]: what's frustrating? what's missing? what broke?
+          - paragraph [ref=e13]: anagbahedem@gmail.com
+        - generic [ref=e14]:
+          - textbox "type here, don't hold back..." [ref=e15]
+          - generic [ref=e16]:
+            - generic [ref=e17]: ⌘ + Enter to send
+            - button "send it →" [disabled]
+      - generic [ref=e18]:
+        - generic [ref=e19]: ✦
+        - generic [ref=e20]: tell us everything.
+    - region "Notifications (F8)":
+      - list
+  - generic [ref=e383]:
+    - img

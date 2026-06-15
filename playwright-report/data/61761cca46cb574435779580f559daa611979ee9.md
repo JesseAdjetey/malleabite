@@ -1,0 +1,48 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - img [ref=e4]
+  - generic [ref=e7]:
+    - generic [ref=e8]:
+      - generic [ref=e9]:
+        - generic [ref=e10]:
+          - img [ref=e11]
+          - heading "Cookie Consent" [level=3] [ref=e18]
+        - button [ref=e19] [cursor=pointer]:
+          - img
+      - paragraph [ref=e20]: We value your privacy
+    - generic [ref=e21]:
+      - paragraph [ref=e22]: We use cookies and similar technologies to provide essential functionality, improve your experience, and analyze usage patterns. By clicking "Accept All," you consent to our use of cookies.
+      - generic [ref=e23]:
+        - button "Accept All" [ref=e24] [cursor=pointer]
+        - button "Decline Optional" [ref=e25] [cursor=pointer]
+        - link "Learn More" [ref=e26] [cursor=pointer]:
+          - /url: /legal/privacy
+      - paragraph [ref=e27]:
+        - text: Read our
+        - link "Privacy Policy" [ref=e28] [cursor=pointer]:
+          - /url: /legal/privacy
+        - text: and
+        - link "Terms of Service" [ref=e29] [cursor=pointer]:
+          - /url: /legal/terms
+        - text: for more information.
+  - generic [ref=e31]:
+    - generic [ref=e32]:
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - paragraph [ref=e35]: vent to us.
+          - paragraph [ref=e36]: what's frustrating? what's missing? what broke?
+        - paragraph [ref=e37]: anonymous
+      - generic [ref=e38]:
+        - textbox "type here, don't hold back..." [ref=e39]
+        - generic [ref=e40]:
+          - generic [ref=e41]: ⌘ + Enter to send
+          - button "send it →" [disabled]
+    - generic [ref=e42]:
+      - generic [ref=e43]: ✦
+      - generic [ref=e44]: wh
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+```

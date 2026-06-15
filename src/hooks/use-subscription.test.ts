@@ -10,33 +10,50 @@ vi.mock('@/integrations/firebase/config', () => ({
 }));
 
 // Mock Firebase auth
+const mockUser = { uid: 'test-user-123' };
 vi.mock('@/contexts/AuthContext.unified', () => ({
   useAuth: () => ({
-    user: { uid: 'test-user-123' },
+    user: mockUser,
     loading: false,
   }),
 }));
 
 // Mock Firestore
-vi.mock('firebase/firestore', () => ({
-  getFirestore: vi.fn(),
-  collection: vi.fn(),
-  doc: vi.fn(),
-  onSnapshot: vi.fn((docRef, callback) => {
-    // Simulate subscription data
-    callback({
-      exists: () => true,
-      data: () => ({
-        userId: 'test-user-123',
-        planId: 'PRO',
-        status: 'active',
-        currentPeriodEnd: new Date(),
-      }),
-    });
-    return vi.fn(); // Unsubscribe function
-  }),
-  setDoc: vi.fn(),
-}));
+vi.mock('firebase/firestore', () => {
+  class MockTimestamp {
+    constructor(public seconds: number, public nanoseconds: number) {}
+    toDate() {
+      return new Date(this.seconds * 1000 + this.nanoseconds / 1000000);
+    }
+    static now() {
+      return new MockTimestamp(Math.floor(Date.now() / 1000), 0);
+    }
+    static fromDate(date: Date) {
+      return new MockTimestamp(Math.floor(date.getTime() / 1000), (date.getTime() % 1000) * 1000000);
+    }
+  }
+
+  return {
+    getFirestore: vi.fn(),
+    collection: vi.fn(),
+    doc: vi.fn(),
+    onSnapshot: vi.fn((docRef, callback) => {
+      // Simulate subscription data
+      callback({
+        exists: () => true,
+        data: () => ({
+          userId: 'test-user-123',
+          planId: 'PRO',
+          status: 'active',
+          currentPeriodEnd: new Date(),
+        }),
+      });
+      return vi.fn(); // Unsubscribe function
+    }),
+    setDoc: vi.fn(),
+    Timestamp: MockTimestamp,
+  };
+});
 
 describe('useSubscription', () => {
   it('should load subscription data for authenticated user', async () => {

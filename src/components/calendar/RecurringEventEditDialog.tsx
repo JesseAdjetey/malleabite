@@ -46,6 +46,7 @@ interface RecurringEventEditDialogProps {
   action: 'edit' | 'delete';
   onConfirm: (scope: EditScope) => void;
   onCancel?: () => void;
+  confirmLabel?: string;
 }
 
 export function RecurringEventEditDialog({
@@ -55,6 +56,7 @@ export function RecurringEventEditDialog({
   action,
   onConfirm,
   onCancel,
+  confirmLabel,
 }: RecurringEventEditDialogProps) {
   const [selectedScope, setSelectedScope] = useState<EditScope>('single');
 
@@ -157,7 +159,7 @@ export function RecurringEventEditDialog({
             variant={isDelete ? 'destructive' : 'default'}
             onClick={handleConfirm}
           >
-            {isDelete ? 'Delete' : 'Save'}
+            {confirmLabel || (isDelete ? 'Delete' : 'Save')}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -4,6 +4,8 @@
   "description": "Marketing videos for Malleabite",
   "scripts": {
     "dev": "npx remotion studio",
+    "render:launch": "npx remotion render MalleabiteLaunch out/malleabite-launch.mp4 --codec=h264 --crf=16",
+    "still:launch": "npx remotion still MalleabiteLaunch out/launch-poster.png --frame=300",
     "render:mally-ai": "npx remotion render MallyAI out/mally-ai.mp4",
     "render:sidebar": "npx remotion render SidebarRules out/sidebar-rules.mp4",
     "render:todo-drag": "npx remotion render TodoDrag out/todo-drag.mp4",

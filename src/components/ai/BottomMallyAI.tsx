@@ -255,7 +255,7 @@ export const BottomMallyAI: React.FC<BottomMallyAIProps> = () => {
   const getVoiceContext = useCallback(() => buildContext(), [buildContext]);
   const {
     voiceState,
-    startVoice,
+    startVoice: startVoiceRaw,
     stopVoice,
     pttRelease,
     transcript: voiceTranscript,
@@ -264,6 +264,14 @@ export const BottomMallyAI: React.FC<BottomMallyAIProps> = () => {
     volume: voiceVolume,
     isVoiceReady,
   } = useMallyVoice({ onCommand: executeAction, getContext: getVoiceContext });
+
+  const startVoice = useCallback((options?: any) => {
+    if (!limits.canUseAI) {
+      triggerUpgradePrompt('ai');
+      return;
+    }
+    startVoiceRaw(options);
+  }, [limits.canUseAI, triggerUpgradePrompt, startVoiceRaw]);
 
   // voiceState ref so PTT keydown always sees latest state without re-binding
   const voiceStateRef = useRef(voiceState);
@@ -509,6 +517,11 @@ export const BottomMallyAI: React.FC<BottomMallyAIProps> = () => {
 
     if (!messageText && !uploadedImage) {
       console.log('No message text or image, returning');
+      return;
+    }
+
+    if (!limits.canUseAI) {
+      triggerUpgradePrompt('ai');
       return;
     }
 

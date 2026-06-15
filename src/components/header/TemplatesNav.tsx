@@ -17,7 +17,7 @@ export default function TemplatesNav() {
           variant="ghost"
           size="icon"
           onClick={() => navigate('/templates')}
-          className="light-mode:hover:bg-gray-200 dark-mode:hover:bg-white/10"
+          className="hover:bg-gray-200 dark:hover:bg-white/10"
         >
           <FileText className="h-5 w-5" />
         </Button>

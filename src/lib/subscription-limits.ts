@@ -65,18 +65,43 @@ export function getFeatureAccess(
   }
 ): FeatureAccess {
   // Default to free tier if no subscription
-  const planId = subscription?.planId || 'FREE';
-  const limits = getLimitsForPlan(planId);
+  const rawPlanId = subscription?.planId || 'FREE';
+  const planId = rawPlanId.toUpperCase().replace('-', '_') as SubscriptionPlanId;
+  const activePlanId = SUBSCRIPTION_PLANS[planId] ? planId : 'FREE';
+  const limits = getLimitsForPlan(activePlanId);
   const usage = currentUsage || {};
 
+  const canCreateEvent = !hasReachedLimit(usage.eventsThisMonth || 0, limits.eventsPerMonth);
+  const canMakeAIRequest = !hasReachedLimit(usage.aiRequestsThisMonth || 0, limits.aiRequestsPerMonth);
+  const canCreateTemplate = limits.customTemplates === -1 || (usage.customTemplates || 0) < limits.customTemplates;
+  const canInviteTeamMember = limits.teamMembers === -1 || (usage.teamMembers || 0) < limits.teamMembers;
+
+  const canUseModule = (moduleId: string) => {
+    const moduleInfo = MODULE_AVAILABILITY[moduleId as keyof typeof MODULE_AVAILABILITY];
+    if (!moduleInfo) return false;
+    
+    if ('teamsOnly' in moduleInfo && moduleInfo.teamsOnly) {
+      return activePlanId === 'TEAMS';
+    }
+    
+    if (!moduleInfo.free && activePlanId === 'FREE') {
+      return false;
+    }
+    
+    return true;
+  };
+
+  const canAccessAnalytics = activePlanId === 'FREE' ? 'basic' : 'advanced';
+  const canAccessPrioritySupport = activePlanId !== 'FREE';
+
   return {
-    canCreateEvent: true,
-    canUseModule: (moduleId: string) => true,
-    canMakeAIRequest: true,
-    canCreateTemplate: true,
-    canInviteTeamMember: true,
-    canAccessAnalytics: 'advanced',
-    canAccessPrioritySupport: true,
+    canCreateEvent,
+    canUseModule,
+    canMakeAIRequest,
+    canCreateTemplate,
+    canInviteTeamMember,
+    canAccessAnalytics,
+    canAccessPrioritySupport,
   };
 }
 

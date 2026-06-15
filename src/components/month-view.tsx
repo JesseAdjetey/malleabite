@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import { useBulkSelection } from "@/hooks/use-bulk-selection";
 import { BulkActionToolbar } from "@/components/calendar";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { MobileMonthView } from "@/components/calendar/mobile/MobileMonthView";
 import { generateRecurringInstances } from "@/lib/utils/recurring-events";
 import { useTodoCalendarIntegration } from "@/hooks/use-todo-calendar-integration";
 import { useCalendarFilterStore } from "@/lib/stores/calendar-filter-store";
@@ -30,7 +31,7 @@ import { logCalendarPerf } from "@/lib/perf/calendar-perf";
 import { useReminderEventPickerStore } from "@/lib/stores/reminder-event-picker-store";
 
 const MonthView = () => {
-  const { twoDMonthArray } = useDateStore();
+  const { twoDMonthArray, userSelectedDate, setDate, setMonth } = useDateStore();
   const { isPickingEvent, completePicking, cancelPicking } = useReminderEventPickerStore();
   // Field selectors so a click-to-open (selectedEvent write) doesn't re-render the
   // whole month grid via the events subscription.
@@ -252,6 +253,44 @@ const MonthView = () => {
     }
   };
 
+  if (isMobile) {
+    return (
+      <>
+        <MobileMonthView
+          currentDate={userSelectedDate.toDate()}
+          events={events}
+          onDateChange={(date) => {
+            setDate(dayjs(date));
+            setMonth(date.getMonth());
+          }}
+          onEventClick={(event) => {
+            if (isPickingEvent) {
+              completePicking(event);
+            } else {
+              openEventSummary(event);
+            }
+          }}
+          onAddEvent={(date) => {
+            openEventForm(null, dayjs(date));
+          }}
+        />
+
+        <EventForm
+          open={formOpen}
+          onClose={() => {
+            setFormOpen(false);
+            setTodoData(null);
+          }}
+          initialTime={selectedTime}
+          todoData={todoData}
+          onSave={handleSaveEvent}
+        />
+
+        <EventDetails open={isEventSummaryOpen} onClose={closeEventSummary} />
+      </>
+    );
+  }
+
   return (
     <>
       {/* Top Container: Header Pill */}
@@ -325,7 +364,7 @@ const MonthView = () => {
           </Fragment>
         ))}
       </section>
-      {!isMobile && <AddEventButton />}
+      <AddEventButton />
 
       {isBulkMode && selectedCount > 0 && (
         <BulkActionToolbar

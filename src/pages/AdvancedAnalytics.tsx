@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAnalyticsData } from '@/hooks/use-analytics-data';
 import { useAnalyticsStore } from '@/lib/stores/analytics-store';
+import { useUsageLimits } from '@/hooks/use-usage-limits';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -16,6 +17,7 @@ import {
   Download,
   Activity,
   Brain,
+  Crown,
 } from 'lucide-react';
 import { DistributionTab } from '@/components/analytics/DistributionTab';
 import { TrendsTab } from '@/components/analytics/TrendsTab';
@@ -25,8 +27,11 @@ export default function AdvancedAnalytics() {
   const {
     metrics,
     timeDistribution,
-    loading,
+    loading: analyticsLoading,
   } = useAnalyticsData();
+
+  const { limits, loading: limitsLoading, triggerUpgradePrompt } = useUsageLimits();
+  const loading = analyticsLoading || limitsLoading;
 
   const {
     selectedTimeRange,
@@ -105,6 +110,98 @@ export default function AdvancedAnalytics() {
         <div className="text-center">
           <Activity className="h-12 w-12 animate-spin mx-auto mb-4 text-primary" />
           <p className="text-muted-foreground">Loading analytics...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!limits.canUseAdvancedAnalytics) {
+    return (
+      <div className="min-h-screen bg-background pb-20 md:pb-6">
+        <div className="container mx-auto p-6 max-w-7xl space-y-6">
+          {/* Header */}
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
+                <BarChart3 className="h-8 w-8 text-primary" />
+                Advanced Analytics
+              </h1>
+              <p className="text-muted-foreground mt-1">
+                Deep insights into your productivity and time management
+              </p>
+            </div>
+          </div>
+
+          {/* Premium Lock Card */}
+          <div className="relative overflow-hidden rounded-2xl border border-primary/20 bg-card/50 backdrop-blur-md p-8 md:p-12 text-center max-w-2xl mx-auto shadow-2xl mt-12">
+            {/* Background glowing gradient */}
+            <div className="absolute -top-40 -left-40 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="relative z-10 space-y-6 flex flex-col items-center">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-red-500 flex items-center justify-center shadow-lg animate-pulse">
+                <Crown className="w-8 h-8 text-white" />
+              </div>
+
+              <div className="space-y-2 max-w-md">
+                <h2 className="text-2xl font-bold tracking-tight">Unlock Advanced Analytics</h2>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Get granular breakdowns of your habits, daily and weekly trends, category time distribution, and AI-powered productivity insights.
+                </p>
+              </div>
+
+              {/* Feature Highlights Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-md w-full bg-secondary/30 rounded-xl p-6 border border-border/50">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
+                    <TrendingUp className="w-3.5 h-3.5 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-foreground">Weekly & Monthly Trends</h4>
+                    <p className="text-xs text-muted-foreground">Compare productivity week-over-week.</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
+                    <Clock className="w-3.5 h-3.5 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-foreground">Time Distribution</h4>
+                    <p className="text-xs text-muted-foreground">Visualize exactly where your hours go.</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
+                    <Brain className="w-3.5 h-3.5 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-foreground">AI Productivity Insights</h4>
+                    <p className="text-xs text-muted-foreground">Receive custom recommendations.</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
+                    <Zap className="w-3.5 h-3.5 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-foreground">Performance Metrics</h4>
+                    <p className="text-xs text-muted-foreground">Track completion rates and flow metrics.</p>
+                  </div>
+                </div>
+              </div>
+
+              <Button
+                size="lg"
+                className="w-full sm:w-auto px-8 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+                onClick={() => triggerUpgradePrompt('analytics')}
+              >
+                Upgrade to Pro
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     );

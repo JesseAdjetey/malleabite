@@ -45,8 +45,6 @@ export const AppDataProvider: React.FC<AppDataProviderProps> = ({ children }) =>
       return;
     }
 
-    console.log('[AppDataProvider] Subscribing to user collections:', user.uid);
-
     // 1. Reminders Subscription
     const remindersQuery = query(
       collection(db, 'reminders'),
@@ -180,7 +178,6 @@ export const AppDataProvider: React.FC<AppDataProviderProps> = ({ children }) =>
     );
 
     return () => {
-      console.log('[AppDataProvider] Cleaning up collection subscriptions');
       unsubscribeReminders();
       unsubscribeEisenhower();
       unsubscribeAlarms();

@@ -127,6 +127,7 @@ export interface SyncedCalendarEvent {
   id: string;
   calendarId: string;          // Reference to ConnectedCalendar
   externalId: string;          // Event ID from source (Google, Microsoft)
+  recurringEventId?: string;   // For recurring event instances, stores the parent/master event ID
   title: string;
   description?: string;
   location?: string;

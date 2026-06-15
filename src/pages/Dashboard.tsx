@@ -19,6 +19,7 @@ import {
   LogOut
 } from 'lucide-react';
 import dayjs from 'dayjs';
+import { cn } from '@/lib/utils';
 
 import { useIsMobile } from '@/hooks/use-mobile';
 import { motion } from 'framer-motion';
@@ -168,7 +169,7 @@ const Dashboard = () => {
                 <div className="absolute -inset-2 bg-gradient-to-r from-purple-600 to-violet-600 rounded-2xl blur-lg opacity-40 group-hover:opacity-70 transition-opacity" />
                 <div className="relative bg-gray-900/80 p-2 rounded-xl border border-purple-500/30">
                   <img 
-                    src="" 
+                    src="/logo-quadrant.svg" 
                     alt="Malleabite" 
                     className="h-8 w-8 md:h-9 md:w-9"
                   />
@@ -317,11 +318,20 @@ const Dashboard = () => {
                       className="flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-500/50 transition-all cursor-pointer"
                       onClick={() => navigate('/calendar')}
                     >
-                      <div className={`h-10 w-1 rounded-full ${event.color}`} />
+                      <div 
+                        className={cn(
+                          "h-10 w-1 rounded-full flex-shrink-0", 
+                          !event.color?.startsWith('#') && (event.color || "bg-primary")
+                        )}
+                        style={event.color?.startsWith('#') ? { backgroundColor: event.color } : {}}
+                      />
                       <div className="flex-1 min-w-0">
                         <p className="font-medium truncate">{event.title}</p>
                         <p className="text-sm text-muted-foreground">
-                          {event.startsAt} - {event.endsAt}
+                          {event.isAllDay 
+                            ? 'All Day' 
+                            : `${dayjs(event.startsAt).format('h:mm A')} - ${dayjs(event.endsAt).format('h:mm A')}`
+                          }
                         </p>
                       </div>
                       {event.hasAlarm && (
@@ -364,11 +374,17 @@ const Dashboard = () => {
                       className="flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-500/50 transition-all cursor-pointer"
                       onClick={() => navigate('/calendar')}
                     >
-                      <div className={`h-10 w-1 rounded-full ${event.color}`} />
+                      <div 
+                        className={cn(
+                          "h-10 w-1 rounded-full flex-shrink-0", 
+                          !event.color?.startsWith('#') && (event.color || "bg-primary")
+                        )}
+                        style={event.color?.startsWith('#') ? { backgroundColor: event.color } : {}}
+                      />
                       <div className="flex-1 min-w-0">
                         <p className="font-medium truncate">{event.title}</p>
                         <p className="text-sm text-muted-foreground">
-                          {dayjs(event.date).format('MMM D')} at {event.startsAt}
+                          {dayjs(event.date).format('MMM D')} at {dayjs(event.startsAt).format('h:mm A')}
                         </p>
                       </div>
                     </div>

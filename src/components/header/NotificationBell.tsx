@@ -16,7 +16,7 @@ import {
 import { useNotifications, AppNotification } from '@/hooks/use-notifications';
 import { acceptModuleInvite, declineModuleInvite, ModuleInvite } from '@/hooks/use-module-sharing';
 import { acceptPageInvite, declinePageInvite, PageInvite } from '@/hooks/use-page-sharing';
-import { useAuth } from '@/contexts/AuthContext.firebase';
+import { useAuth } from '@/contexts/AuthContext.unified';
 import { useSidebarPages } from '@/hooks/use-sidebar-pages';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -147,9 +147,7 @@ const NotificationBell: React.FC = () => {
   };
 
   const handleAccept = async () => {
-    console.log('[handleAccept] called', { acceptingInvite: !!acceptingInvite, user: user?.uid, pagesCount: pages.length, selectedPageIndex });
     if (!acceptingInvite || !user) {
-      console.log('[handleAccept] early return — missing acceptingInvite or user');
       return;
     }
     setAccepting(true);
@@ -157,7 +155,6 @@ const NotificationBell: React.FC = () => {
     try {
       const inviteId = acceptingInvite.data.inviteId as string;
       const targetPage = pages[selectedPageIndex];
-      console.log('[handleAccept] inviteId:', inviteId, 'targetPage:', targetPage?.id, targetPage?.title);
       if (!targetPage) throw new Error('No page selected');
 
       // Fetch invite doc by ID (efficient single get)
@@ -166,7 +163,6 @@ const NotificationBell: React.FC = () => {
         where('__name__', '==', inviteId)
       ));
       const inviteDoc = inviteDocSnap.docs[0];
-      console.log('[handleAccept] inviteDoc found:', !!inviteDoc);
 
       const inviteData: ModuleInvite = inviteDoc
         ? { id: inviteDoc.id, ...inviteDoc.data() } as ModuleInvite
@@ -229,7 +225,6 @@ const NotificationBell: React.FC = () => {
         });
       } else {
         // Collaborative mode: shared live list
-        console.log('[handleAccept] calling acceptModuleInvite...');
         await acceptModuleInvite({
           inviteId,
           inviteData,
@@ -241,8 +236,7 @@ const NotificationBell: React.FC = () => {
           targetPageIndex: selectedPageIndex,
           addSharedModule: () => {},
         });
-        console.log('[handleAccept] acceptModuleInvite done, calling addModule...');
-        const addResult = await addModule(targetPage.id, {
+        await addModule(targetPage.id, {
           type: inviteData.moduleType as any,
           title: inviteData.moduleTitle,
           listId: inviteData.listId ?? undefined,
@@ -250,7 +244,6 @@ const NotificationBell: React.FC = () => {
           sharedRole: inviteData.role,
           sharedOwnerName: inviteData.senderName,
         });
-        console.log('[handleAccept] addModule result:', addResult);
       }
 
       toast.success(`"${acceptingInvite.data.moduleTitle}" added to your ${targetPage.title} page`);

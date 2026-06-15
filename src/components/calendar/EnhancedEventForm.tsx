@@ -52,6 +52,25 @@ const EVENT_COLORS = [
   { value: 'bg-[hsl(var(--event-pink))]', label: 'Pink', class: 'bg-pink-500' },
 ];
 
+const COUNTDOWN_OPTIONS = [
+  { label: '30 minutes', value: 30 / 1440 },
+  { label: '1 hour', value: 1 / 24 },
+  { label: '3 hours', value: 3 / 24 },
+  { label: '6 hours', value: 6 / 24 },
+  { label: '1 day', value: 1 },
+  { label: '2 days', value: 2 },
+  { label: '3 days', value: 3 },
+  { label: '7 days', value: 7 }
+];
+
+function getClosestCountdownValue(val: number): string {
+  if (val === undefined || val === null) return "2";
+  const closest = COUNTDOWN_OPTIONS.reduce((prev, curr) => 
+    Math.abs(curr.value - val) < Math.abs(prev.value - val) ? curr : prev
+  );
+  return String(closest.value);
+}
+
 const TIME_OPTIONS = Array.from({ length: 24 * 4 }).map((_, i) => {
   const hour = Math.floor(i / 4);
   const minute = (i % 4) * 15;
@@ -402,6 +421,15 @@ const EnhancedEventForm: React.FC<EnhancedEventFormProps> = ({
       return;
     }
 
+    if (!isAllDay) {
+      const [startHour, startMinute] = startTime.split(':').map(Number);
+      const [endHour, endMinute] = endTime.split(':').map(Number);
+      if (endHour < startHour || (endHour === startHour && endMinute <= startMinute)) {
+        toast.error("End time must be after start time");
+        return;
+      }
+    }
+
     // Reconstruct the description with time information
     const fullDescription = `${startTime} - ${endTime} | ${description}`;
 
@@ -646,11 +674,16 @@ const EnhancedEventForm: React.FC<EnhancedEventFormProps> = ({
                       key={cal.id}
                       type="button"
                       onClick={() => {
-                        setSelectedCalendarIds(prev =>
-                          prev.includes(cal.id)
-                            ? prev.filter(id => id !== cal.id)
-                            : [...prev, cal.id]
-                        );
+                        setSelectedCalendarIds(prev => {
+                          if (prev.includes(cal.id)) {
+                            if (prev.length === 1) {
+                              toast.error("At least one calendar must be selected");
+                              return prev;
+                            }
+                            return prev.filter(id => id !== cal.id);
+                          }
+                          return [...prev, cal.id];
+                        });
                       }}
                       className={cn(
                         "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-all",
@@ -754,21 +787,18 @@ const EnhancedEventForm: React.FC<EnhancedEventFormProps> = ({
             <div className="px-3 pb-3 flex items-center gap-2">
               <span className="text-sm text-muted-foreground">Remind every</span>
               <Select
-                value={String(countdownReminderIntervalDays)}
+                value={getClosestCountdownValue(countdownReminderIntervalDays)}
                 onValueChange={(v) => setCountdownReminderIntervalDays(Number(v))}
               >
                 <SelectTrigger className="w-32 h-8">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={String(30/1440)}>30 minutes</SelectItem>
-                  <SelectItem value={String(1/24)}>1 hour</SelectItem>
-                  <SelectItem value={String(3/24)}>3 hours</SelectItem>
-                  <SelectItem value={String(6/24)}>6 hours</SelectItem>
-                  <SelectItem value="1">1 day</SelectItem>
-                  <SelectItem value="2">2 days</SelectItem>
-                  <SelectItem value="3">3 days</SelectItem>
-                  <SelectItem value="7">7 days</SelectItem>
+                  {COUNTDOWN_OPTIONS.map((opt) => (
+                    <SelectItem key={opt.value} value={String(opt.value)}>
+                      {opt.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>

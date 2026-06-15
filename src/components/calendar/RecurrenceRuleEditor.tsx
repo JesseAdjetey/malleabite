@@ -5,6 +5,7 @@ import { formatRecurrenceRule } from '@/lib/utils/recurring-events';
 import { Calendar, Plus, X } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import { useUsageLimits } from '@/hooks/use-usage-limits';
 
 interface RecurrenceRuleEditorProps {
   value?: RecurrenceRule;
@@ -17,6 +18,7 @@ export const RecurrenceRuleEditor: React.FC<RecurrenceRuleEditorProps> = ({
   onChange,
   startDate = new Date()
 }) => {
+  const { limits, triggerUpgradePrompt } = useUsageLimits();
   const [enabled, setEnabled] = useState(!!value);
   const [frequency, setFrequency] = useState<RecurrenceRule['frequency']>(
     value?.frequency || 'weekly'
@@ -128,6 +130,10 @@ export const RecurrenceRuleEditor: React.FC<RecurrenceRuleEditorProps> = ({
           id="recurrence-toggle"
           checked={enabled}
           onCheckedChange={(checked) => {
+            if (checked && !limits.canUseRecurring) {
+              triggerUpgradePrompt('recurring');
+              return;
+            }
             setEnabled(checked);
             if (!checked) {
               onChange(undefined);

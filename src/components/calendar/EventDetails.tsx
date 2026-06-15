@@ -95,6 +95,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ open, onClose }) => {
   const [showRecurringDeleteDialog, setShowRecurringDeleteDialog] = useState(false);
   const [showRecurringEditDialog, setShowRecurringEditDialog] = useState(false);
   const [editScope, setEditScope] = useState<EditScope | null>(null);
+  const [pendingUpdatedEvent, setPendingUpdatedEvent] = useState<CalendarEventType | null>(null);
 
   // Reset local edit state when the dialog closes so the next event opens in view mode
   useEffect(() => {
@@ -103,6 +104,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ open, onClose }) => {
       setShowRecurringDeleteDialog(false);
       setShowRecurringEditDialog(false);
       setEditScope(null);
+      setPendingUpdatedEvent(null);
     }
   }, [open]);
 
@@ -191,11 +193,84 @@ const EventDetails: React.FC<EventDetailsProps> = ({ open, onClose }) => {
     }
   }, [selectedEvent, events, updateEvent, removeEvent, onClose]);
 
-  const handleRecurringEditConfirm = useCallback((scope: EditScope) => {
+  const executeUpdate = useCallback(async (updatedEvent: CalendarEventType, scope?: EditScope) => {
+    try {
+      let result: { success: boolean; error?: unknown };
+      const isSyncedEvent = selectedEvent.id.startsWith('synced_');
+      
+      if (isSyncedEvent) {
+        result = await updateEvent({ ...updatedEvent, id: selectedEvent.id }, scope);
+        
+        // If scope is 'all', update all local instances in store for instant feedback
+        if (scope === 'all' && result.success) {
+          const store = useEventStore.getState();
+          const lastUnderscore = selectedEvent.googleEventId ? selectedEvent.googleEventId.lastIndexOf('_') : -1;
+          const masterGoogleId = lastUnderscore > 0 ? selectedEvent.googleEventId!.slice(0, lastUnderscore) : selectedEvent.googleEventId;
+          const parentId = selectedEvent.recurrenceParentId || `synced_${selectedEvent.calendarId}_${masterGoogleId}`;
+          const instancesToUpdate = store.events.filter(e => e.recurrenceParentId === parentId || e.id === parentId);
+          instancesToUpdate.forEach(inst => {
+            store.updateEvent({
+              ...inst,
+              title: updatedEvent.title,
+              description: updatedEvent.description,
+              location: updatedEvent.location,
+              color: updatedEvent.color,
+              isAllDay: updatedEvent.isAllDay,
+            });
+          });
+        }
+      } else if (isRecurringEvent && scope && scope !== 'all') {
+        const parentId = selectedEvent.recurrenceParentId ||
+          (selectedEvent.id.includes('_') ? selectedEvent.id.split('_')[0] : selectedEvent.id);
+        const instanceDate = selectedEvent.id.includes('_')
+          ? selectedEvent.id.split('_')[1]
+          : dayjs(selectedEvent.startsAt).format('YYYY-MM-DD');
+
+        if (scope === 'single') {
+          // Add exception to parent and create standalone event for this occurrence
+          const parentEvent = events.find(e => e.id === parentId);
+          if (parentEvent) {
+            const updatedParent = {
+              ...parentEvent,
+              recurrenceExceptions: [...(parentEvent.recurrenceExceptions || []), instanceDate],
+            };
+            await updateEvent(updatedParent);
+          }
+          const { id, recurrenceRule, isRecurring, recurrenceParentId, ...eventData } = updatedEvent;
+          result = await updateEvent({ ...eventData, id: `${parentId}_exc_${instanceDate}` } as CalendarEventType);
+        } else {
+          // 'thisAndFuture' — update the parent event
+          result = await updateEvent({ ...updatedEvent, id: parentId });
+        }
+      } else {
+        result = await updateEvent(updatedEvent);
+      }
+
+      if (!result.success) return;
+
+      // S2: If the title changed, propagate to linked entities
+      if (updatedEvent.title && updatedEvent.title !== selectedEvent.title) {
+        await syncEventTitle(selectedEvent.id, updatedEvent.title);
+      }
+
+      toast.success("Event updated");
+      setIsEditing(false);
+      setEditScope(null);
+      setPendingUpdatedEvent(null);
+      onClose();
+    } catch (error) {
+      logger.error("EventDetails", "Error updating event", error);
+      toast.error("Failed to update event");
+    }
+  }, [selectedEvent, isRecurringEvent, events, updateEvent, syncEventTitle, onClose]);
+
+  const handleRecurringEditConfirm = useCallback(async (scope: EditScope) => {
     setEditScope(scope);
     setShowRecurringEditDialog(false);
-    setIsEditing(true);
-  }, []);
+    if (pendingUpdatedEvent) {
+      await executeUpdate(pendingUpdatedEvent, scope);
+    }
+  }, [pendingUpdatedEvent, executeUpdate]);
 
   // Early return if no event selected - AFTER all hooks
   if (!selectedEvent) {
@@ -316,67 +391,16 @@ const EventDetails: React.FC<EventDetailsProps> = ({ open, onClose }) => {
   };
 
   const handleEdit = () => {
-    if (isRecurringEvent) {
-      setShowRecurringEditDialog(true);
-    } else {
-      setIsEditing(true);
-    }
+    setIsEditing(true);
   };
 
   const handleUpdate = async (updatedEvent: CalendarEventType) => {
-    try {
-      let result: { success: boolean; error?: unknown };
-      // Synced (Google/Microsoft) events live in their provider and are keyed
-      // `synced_<account>_<eventId>`. The local recurring-exception machinery below
-      // splits the id on '_' assuming the `<parentId>_<date>` format — for a synced
-      // id that mis-parses (parentId becomes "synced") and produces a bogus event id,
-      // so the edit silently no-ops. Route synced edits straight through the
-      // sync-aware update path instead (it pushes to the provider and persists).
-      const isSyncedEvent = selectedEvent.id.startsWith('synced_');
-      if (isSyncedEvent) {
-        result = await updateEvent({ ...updatedEvent, id: selectedEvent.id });
-      } else if (isRecurringEvent && editScope && editScope !== 'all') {
-        const parentId = selectedEvent.recurrenceParentId ||
-          (selectedEvent.id.includes('_') ? selectedEvent.id.split('_')[0] : selectedEvent.id);
-        const instanceDate = selectedEvent.id.includes('_')
-          ? selectedEvent.id.split('_')[1]
-          : dayjs(selectedEvent.startsAt).format('YYYY-MM-DD');
-
-        if (editScope === 'single') {
-          // Add exception to parent and create standalone event for this occurrence
-          const parentEvent = events.find(e => e.id === parentId);
-          if (parentEvent) {
-            const updatedParent = {
-              ...parentEvent,
-              recurrenceExceptions: [...(parentEvent.recurrenceExceptions || []), instanceDate],
-            };
-            await updateEvent(updatedParent);
-          }
-          const { id, recurrenceRule, isRecurring, recurrenceParentId, ...eventData } = updatedEvent;
-          result = await updateEvent({ ...eventData, id: `${parentId}_exc_${instanceDate}` } as CalendarEventType);
-        } else {
-          // 'thisAndFuture' or 'all' — update the parent event
-          result = await updateEvent({ ...updatedEvent, id: parentId });
-        }
-      } else {
-        result = await updateEvent(updatedEvent);
-      }
-
-      if (!result.success) return;
-
-      // S2: If the title changed, propagate to linked entities
-      if (updatedEvent.title && updatedEvent.title !== selectedEvent.title) {
-        await syncEventTitle(selectedEvent.id, updatedEvent.title);
-      }
-
-      toast.success("Event updated");
-      setIsEditing(false);
-      setEditScope(null);
-      onClose();
-    } catch (error) {
-      logger.error("EventDetails", "Error updating event", error);
-      toast.error("Failed to update event");
+    if (isRecurringEvent) {
+      setPendingUpdatedEvent(updatedEvent);
+      setShowRecurringEditDialog(true);
+      return;
     }
+    await executeUpdate(updatedEvent);
   };
 
   const handleCancel = () => {

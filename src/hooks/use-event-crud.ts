@@ -12,8 +12,10 @@ import { CalendarEventType } from '@/lib/stores/types';
 import { logger } from '@/lib/logger';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext.unified';
+import dayjs from 'dayjs';
+import { fetchGoogleEvent, updateGoogleCalendarEvent } from '@/lib/google-calendar';
 import { db } from '@/integrations/firebase/config';
-import { doc, deleteDoc, updateDoc } from 'firebase/firestore';
+import { doc, deleteDoc, updateDoc, collection, query, where, getDocs, writeBatch } from 'firebase/firestore';
 
 /**
  * Returns wrapped versions of addEvent / updateEvent / removeEvent that
@@ -65,23 +67,62 @@ export function useEventCRUD() {
   // edited fields onto the syncedEvents doc, stamped with locallyEditedAt so a sync that
   // races ahead of Google's propagation won't overwrite the fresh edit. Only call this
   // AFTER the Google push has succeeded.
-  const persistSyncedEdit = useCallback(async (event: CalendarEventType) => {
-    useEventStore.getState().updateEvent(event);
-    if (user?.uid && event.id.startsWith('synced_')) {
-      const syncedDocId = event.id.replace(/^synced_/, '');
+  const persistSyncedEdit = useCallback(async (event: CalendarEventType, scope?: 'single' | 'all' | 'thisAndFuture') => {
+    const store = useEventStore.getState();
+    const isSynced = event.id.startsWith('synced_');
+    const lastUnderscore = event.googleEventId ? event.googleEventId.lastIndexOf('_') : -1;
+    const masterGoogleId = lastUnderscore > 0 ? event.googleEventId!.slice(0, lastUnderscore) : event.googleEventId;
+
+    if (isSynced && scope === 'all' && masterGoogleId) {
+      // Update all instances in store immediately
+      const parentId = event.recurrenceParentId || `synced_${event.calendarId}_${masterGoogleId}`;
+      const instances = store.events.filter(e => e.recurrenceParentId === parentId || e.id === parentId);
+      instances.forEach(inst => {
+        store.updateEvent({
+          ...inst,
+          title: event.title,
+          description: event.description,
+          location: event.location,
+          color: event.color,
+          isAllDay: event.isAllDay,
+        });
+      });
+    } else {
+      store.updateEvent(event);
+    }
+
+    if (user?.uid && isSynced) {
       try {
         const syncedPatch: Record<string, any> = {
           title: event.title,
           description: event.description ?? '',
           location: event.location ?? '',
-          startTime: event.startsAt,
-          endTime: event.endsAt,
           isAllDay: event.isAllDay ?? false,
           locallyEditedAt: new Date().toISOString(),
         };
         if (event.color) syncedPatch.color = event.color;
         if (event.meetingUrl !== undefined) syncedPatch.meetingUrl = event.meetingUrl ?? null;
-        await updateDoc(doc(db, `users/${user.uid}/syncedEvents`, syncedDocId), syncedPatch);
+
+        if (scope === 'all' && masterGoogleId) {
+          // Batch update all synced occurrences of this series in Firestore
+          const syncedRef = collection(db, `users/${user.uid}/syncedEvents`);
+          const q = query(syncedRef, where('recurringEventId', '==', masterGoogleId));
+          const snapshot = await getDocs(q);
+          const batch = writeBatch(db);
+          snapshot.docs.forEach(docSnap => {
+            batch.update(docSnap.ref, syncedPatch);
+          });
+          await batch.commit();
+        } else {
+          // Single occurrence update
+          const syncedDocId = event.id.replace(/^synced_/, '');
+          const syncedPatchSingle = {
+            ...syncedPatch,
+            startTime: event.startsAt,
+            endTime: event.endsAt,
+          };
+          await updateDoc(doc(db, `users/${user.uid}/syncedEvents`, syncedDocId), syncedPatchSingle);
+        }
       } catch (err) {
         // Push already succeeded, so the next sync brings the correct value regardless.
         logger.error('useEventCRUD', 'Failed to persist synced-event edit to Firestore', { error: err });
@@ -90,11 +131,12 @@ export function useEventCRUD() {
   }, [user]);
 
   const updateEventWithSync = useCallback(
-    async (event: CalendarEventType) => {
+    async (event: CalendarEventType, scope?: 'single' | 'all' | 'thisAndFuture') => {
       // Google Calendar events: push via bridge + update local state.
       // Bypasses Firestore to avoid permission errors on imported/synced events.
       if (event.googleEventId) {
         const isSynced = event.id.startsWith('synced_');
+        const googleCal = bridge?.getGoogleCalendar(event.calendarId);
 
         // Attempt the write-back to Google. For SYNCED events Google is the source of
         // truth: the periodic sync (replaceSyncedEventsForCalendar) re-fetches from
@@ -102,9 +144,74 @@ export function useEventCRUD() {
         // local edit WILL be reverted within ~60s. We therefore gate persistence on the
         // push actually succeeding, instead of optimistically saving a doomed edit.
         let pushedToGoogle = false;
-        if (bridge) {
+        if (bridge && googleCal) {
           try {
-            pushedToGoogle = !!(await bridge.pushUpdateToGoogle(event));
+            const sourceCalId = googleCal.sourceCalendarId || 'primary';
+            const lastUnderscore = event.googleEventId.lastIndexOf('_');
+            const masterGoogleId = lastUnderscore > 0 ? event.googleEventId.slice(0, lastUnderscore) : event.googleEventId;
+
+            if (isSynced && scope === 'all') {
+              // Update master event on Google
+              pushedToGoogle = !!(await updateGoogleCalendarEvent(
+                masterGoogleId,
+                { ...event, googleEventId: masterGoogleId },
+                sourceCalId,
+                googleCal.accountEmail
+              ));
+            } else if (isSynced && scope === 'thisAndFuture') {
+              // Fetch master event recurrence rule
+              const masterEvent = await fetchGoogleEvent(masterGoogleId, sourceCalId, googleCal.accountEmail);
+              
+              // Helper to parse RRULE to RecurrenceRule
+              const parseRRuleToRecurrenceRule = (rruleStr: string) => {
+                const rule: any = { frequency: 'weekly', interval: 1 };
+                const clean = rruleStr.replace(/^RRULE:/i, '');
+                const parts = clean.split(';');
+                parts.forEach(part => {
+                  const [key, val] = part.split('=');
+                  if (!key || !val) return;
+                  if (key.toUpperCase() === 'FREQ') {
+                    rule.frequency = val.toLowerCase();
+                  } else if (key.toUpperCase() === 'INTERVAL') {
+                    rule.interval = parseInt(val, 10);
+                  } else if (key.toUpperCase() === 'BYDAY') {
+                    const dayNames: Record<string, number> = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };
+                    rule.daysOfWeek = val.split(',').map(d => dayNames[d.toUpperCase()]).filter(n => n !== undefined);
+                  }
+                });
+                return rule;
+              };
+
+              const firstRRule = masterEvent.recurrence?.[0] || 'RRULE:FREQ=DAILY';
+              const masterRule = parseRRuleToRecurrenceRule(firstRRule);
+
+              // Calculate split date
+              const splitDate = dayjs(event.startsAt).subtract(1, 'day').format('YYYY-MM-DD');
+
+              // Update original series to end
+              const updatedMasterRule = { ...masterRule, endDate: splitDate };
+              await updateGoogleCalendarEvent(
+                masterGoogleId,
+                { ...event, id: masterGoogleId, isRecurring: true, recurrenceRule: updatedMasterRule } as any,
+                sourceCalId,
+                googleCal.accountEmail
+              );
+
+              // Create new series
+              const newSeriesEvent = {
+                ...event,
+                id: crypto.randomUUID(),
+                startsAt: event.startsAt,
+                endsAt: event.endsAt,
+                isRecurring: true,
+                recurrenceRule: { ...masterRule, endDate: masterRule.endDate },
+              };
+              const newGoogleId = await bridge.pushCreateToGoogle(newSeriesEvent);
+              pushedToGoogle = !!newGoogleId;
+            } else {
+              // Update single occurrence/event
+              pushedToGoogle = !!(await bridge.pushUpdateToGoogle(event));
+            }
           } catch (err) {
             logger.error('useEventCRUD', 'Google write-back failed for update', { error: err });
           }
@@ -112,7 +219,7 @@ export function useEventCRUD() {
 
         if (isSynced) {
           if (pushedToGoogle) {
-            await persistSyncedEdit(event);
+            await persistSyncedEdit(event, scope);
             return { success: true };
           }
 
@@ -136,7 +243,7 @@ export function useEventCRUD() {
                     logger.error('useEventCRUD', 'Retry push after reconnect failed', { error: err });
                   }
                   if (retried) {
-                    await persistSyncedEdit(event);
+                    await persistSyncedEdit(event, scope);
                     toast.success('Saved to Google Calendar');
                   } else {
                     toast.error("Still couldn't save — please try again.");

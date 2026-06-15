@@ -383,6 +383,7 @@ export function useCalendarSync(): UseCalendarSyncReturn {
             id: `${calendar.id}_${ge.id}`,
             calendarId: calendar.id,
             externalId: ge.id,
+            recurringEventId: ge.recurringEventId,
             title: ge.summary || 'Untitled Event',
             description: ge.description || '',
             location: ge.location || '',

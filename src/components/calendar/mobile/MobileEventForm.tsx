@@ -1,6 +1,7 @@
 // Mobile-optimized event creation/edit form with touch-friendly inputs
 import { useState } from 'react';
 import { X, Calendar, Clock, Tag, FileText, Bell } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -55,15 +56,35 @@ export function MobileEventForm({
   const [reminder, setReminder] = useState(initialEvent?.reminder || false);
 
   const handleSave = () => {
+    if (!title.trim()) {
+      toast.error('Title is required');
+      return;
+    }
+
+    if (!startDate) {
+      toast.error('Start date is required');
+      return;
+    }
+
+    const start = new Date(startDate);
+    const end = endDate ? new Date(endDate) : new Date(start.getTime() + 3600000);
+
+    if (endDate && end.getTime() <= start.getTime()) {
+      toast.error('End time must be after start time');
+      return;
+    }
+
     const eventData = {
       ...initialEvent,
-      title,
+      title: title.trim(),
       description,
-      startsAt: new Date(startDate),
-      endsAt: endDate ? new Date(endDate) : null,
+      startsAt: start.toISOString(),
+      endsAt: end.toISOString(),
       category,
       allDay,
       reminder,
+      calendarId: initialEvent?.calendarId || 'personal',
+      color: initialEvent?.color || '#8B5CF6',
     };
 
     onSave(eventData);

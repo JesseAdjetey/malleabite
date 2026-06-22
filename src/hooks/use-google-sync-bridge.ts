@@ -22,6 +22,7 @@ import {
 } from '@/lib/google-calendar';
 import { ConnectedCalendar } from '@/types/calendar';
 import { CalendarEventType } from '@/lib/stores/types';
+import { FirebaseFunctions } from '@/integrations/firebase/functions';
 import { logger } from '@/lib/logger';
 import { PERSONAL_CALENDAR_ID } from '@/lib/stores/calendar-filter-store';
 import { useSyncStatusStore } from '@/lib/stores/sync-status-store';
@@ -128,6 +129,22 @@ export function useGoogleSyncBridge() {
   const reconnectAccount = useCallback(
     async (accountEmail: string): Promise<boolean> => {
       try {
+        // Delete the stale server account doc FIRST. On reconnect Google often
+        // doesn't return a new refresh_token, and saveGoogleAccount() then falls
+        // back to the existing (dead) one — re-creating the exact "expired" state
+        // and looping. Removing it forces a clean re-consent that mints a fresh
+        // refresh token.
+        const staleCal = calendarsRef.current.find(
+          (c) => c.source === 'google' && c.accountEmail === accountEmail && c.googleAccountId
+        );
+        if (staleCal?.googleAccountId) {
+          try {
+            await FirebaseFunctions.googleCalendarDisconnect({ googleAccountId: staleCal.googleAccountId });
+          } catch (e) {
+            logger.warn('GoogleSyncBridge', 'Pre-reconnect cleanup failed (continuing)', { error: e });
+          }
+        }
+
         const result = await initGoogleCalendarAuth();
         // The user may pick the same or a different account in the popup.
         // Clear expired state for the email they originally had AND the

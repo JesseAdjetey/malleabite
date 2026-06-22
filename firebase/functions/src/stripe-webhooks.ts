@@ -3,6 +3,7 @@ import { defineSecret } from 'firebase-functions/params';
 import * as admin from 'firebase-admin';
 import Stripe from 'stripe';
 import { posthog } from './posthog';
+import { CORS_ORIGINS, applyCors } from './cors';
 
 // Define Stripe secret key
 const stripeSecretKey = defineSecret('STRIPE_SECRET_KEY');
@@ -286,9 +287,10 @@ function getPlanIdFromPriceId(priceId: string): string | null {
 export const createCheckoutSession = onRequest(
   {
     secrets: [stripeSecretKey],
-    cors: true,
+    cors: CORS_ORIGINS,
   },
   async (request, response) => {
+    if (applyCors(request, response)) return;
     if (request.method !== 'POST') {
       response.status(405).send('Method not allowed');
       return;
@@ -381,9 +383,10 @@ export const createCheckoutSession = onRequest(
 export const createPortalSession = onRequest(
   {
     secrets: [stripeSecretKey],
-    cors: true,
+    cors: CORS_ORIGINS,
   },
   async (request, response) => {
+    if (applyCors(request, response)) return;
     if (request.method !== 'POST') {
       response.status(405).send('Method not allowed');
       return;

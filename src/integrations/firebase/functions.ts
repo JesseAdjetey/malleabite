@@ -295,6 +295,15 @@ export class FirebaseFunctions {
     );
   }
 
+  static async googleCalendarDisconnect(
+    data: { googleAccountId: string }
+  ): Promise<{ ok: boolean }> {
+    return FirebaseFunctions.callFunction<{ googleAccountId: string }, { ok: boolean }>(
+      'googleCalendarDisconnect',
+      data,
+    );
+  }
+
   // ─── Streaming endpoint — real-time Gemini speech + TTS ─────────────────────
   // Yields events as they arrive from the Firebase SSE stream.
   // event.type === 'speech'      → partial text chunk (for progressive display + TTS queue)

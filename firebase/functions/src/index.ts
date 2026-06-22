@@ -25,6 +25,7 @@ export {
   googleCalendarOAuthCallback,
   refreshGoogleCalendarAccessToken,
   listGoogleCalendarsForAccount,
+  googleCalendarDisconnect,
   getGoogleTasksAuthUrl,
 } from './google-calendar-oauth';
 

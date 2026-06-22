@@ -469,6 +469,56 @@ export const refreshGoogleCalendarAccessToken = onCall(
   }
 );
 
+/**
+ * Disconnect a Google Calendar account: best-effort revoke the token at Google,
+ * then DELETE the server account doc. Deleting the doc is essential — on
+ * reconnect, saveGoogleAccount() falls back to the existing refreshToken when
+ * Google doesn't return a fresh one, so a lingering doc with a dead/needs_reauth
+ * token causes the "expired, please reconnect" loop. Removing it forces a clean
+ * re-consent that mints a brand-new refresh token.
+ */
+export const googleCalendarDisconnect = onCall(
+  {
+    region: 'us-central1',
+    secrets: [googleTokenEncryptionKey],
+  },
+  async (request) => {
+    if (!request.auth?.uid) {
+      throw new HttpsError('unauthenticated', 'You must be signed in to disconnect Google Calendar.');
+    }
+
+    const googleAccountId = typeof request.data?.googleAccountId === 'string' ? request.data.googleAccountId : '';
+    if (!googleAccountId) {
+      throw new HttpsError('invalid-argument', 'Missing googleAccountId to disconnect.');
+    }
+
+    const ref = accountDoc(request.auth.uid, googleAccountId);
+    const snapshot = await ref.get();
+
+    // Best-effort token revocation at Google so the grant is cleared on their
+    // side too. Never block the disconnect on this — the doc delete is what
+    // matters for a clean reconnect.
+    if (snapshot.exists) {
+      const account = snapshot.data() as StoredGoogleAccount;
+      const encrypted = account.refreshTokenEncrypted || account.accessTokenEncrypted;
+      if (encrypted) {
+        try {
+          const token = decryptString(encrypted);
+          await fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(token)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          });
+        } catch (err) {
+          console.warn('[googleCalendarDisconnect] token revoke failed (non-fatal):', err);
+        }
+      }
+    }
+
+    await ref.delete();
+    return { ok: true };
+  }
+);
+
 export const listGoogleCalendarsForAccount = onCall(
   {
     region: 'us-central1',

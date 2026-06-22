@@ -9,18 +9,20 @@
 
 import { onRequest } from 'firebase-functions/v2/https';
 import { defineSecret } from 'firebase-functions/params';
+import { CORS_ORIGINS, applyCors } from './cors';
 
 const openaiKey = defineSecret('OPENAI_API_KEY');
 
 export const getMallyRealtimeToken = onRequest(
   {
-    cors: true,
+    cors: CORS_ORIGINS,
     region: 'us-central1',
     secrets: [openaiKey],
     memory: '256MiB',
     timeoutSeconds: 15,
   },
   async (req, res) => {
+    if (applyCors(req, res)) return;
     if (req.method !== 'POST') {
       res.status(405).send('Method Not Allowed');
       return;

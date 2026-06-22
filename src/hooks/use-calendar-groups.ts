@@ -18,6 +18,9 @@ import {
   ConnectedCalendar,
 } from '@/types/calendar';
 import * as calendarService from '@/lib/services/calendarService';
+import { FirebaseFunctions } from '@/integrations/firebase/functions';
+import { disconnectGoogleCalendar } from '@/lib/google-calendar';
+import { useSyncStatusStore } from '@/lib/stores/sync-status-store';
 
 interface UseCalendarGroupsReturn {
   // Data
@@ -256,13 +259,43 @@ export function useCalendarGroups(): UseCalendarGroupsReturn {
     calendarId: string
   ): Promise<void> => {
     if (!user?.uid) return;
+    const cal = calendars.find((c) => c.id === calendarId);
     try {
+      // For Google calendars, fully tear down the connection so a later
+      // reconnect starts clean. Without this the server keeps a stale
+      // googleAccounts doc (with a dead/needs_reauth refresh token), which
+      // makes reconnect silently fail with "token expired" — and synced
+      // events linger because the account is still considered connected.
+      if (cal?.source === 'google') {
+        // 1. Delete the server account doc (+ revoke at Google). Best-effort:
+        //    only do it when no OTHER active calendar still uses this account.
+        if (cal.googleAccountId) {
+          const stillUsed = calendars.some(
+            (c) => c.id !== calendarId && c.source === 'google' && c.googleAccountId === cal.googleAccountId
+          );
+          if (!stillUsed) {
+            try {
+              await FirebaseFunctions.googleCalendarDisconnect({ googleAccountId: cal.googleAccountId });
+            } catch (e) {
+              logger.warn('CalendarGroups', 'Server Google disconnect failed (continuing)', { error: e });
+            }
+          }
+        }
+        // 2. Clear the client-side token + any "expired" banner for this account.
+        if (cal.accountEmail) {
+          try { disconnectGoogleCalendar(cal.accountEmail); } catch { /* non-fatal */ }
+          useSyncStatusStore.getState().clearExpired(cal.accountEmail);
+        }
+      }
+
+      // 3. Delete the connected-calendar doc + its synced events from Firestore.
       await calendarService.deleteConnectedCalendar(user.uid, calendarId);
       toast.success('Calendar removed');
     } catch (err) {
+      logger.error('CalendarGroups', 'Failed to remove calendar', { error: err });
       toast.error('Failed to remove calendar');
     }
-  }, [user?.uid]);
+  }, [user?.uid, calendars]);
 
   const moveCalendar = useCallback(async (
     calendarId: string,

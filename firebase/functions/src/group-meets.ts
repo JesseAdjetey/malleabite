@@ -1,6 +1,7 @@
 import { onDocumentUpdated } from 'firebase-functions/v2/firestore';
 import { onRequest } from 'firebase-functions/v2/https';
 import * as admin from 'firebase-admin';
+import { CORS_ORIGINS, applyCors } from './cors';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -159,8 +160,9 @@ async function sendConfirmationEmail(
 // ─── HTTP: confirm a slot manually (organizer picks from proposed) ────────────
 
 export const confirmGroupMeetSlot = onRequest(
-  { cors: true },
+  { cors: CORS_ORIGINS },
   async (req, res) => {
+    if (applyCors(req, res)) return;
     if (req.method !== 'POST') { res.status(405).send('Method Not Allowed'); return; }
 
     const { sessionId, slot, organizerId } = req.body;
